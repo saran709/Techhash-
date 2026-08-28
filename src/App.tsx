@@ -1,4 +1,4 @@
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
 import { Routes, Route } from "react-router";
 import { useEffect, useState } from "react";
 import { onAuthStateChanged, User } from "firebase/auth";
@@ -16,66 +16,122 @@ import Admin from "./pages/Admin";
 import Blog from "./pages/Blog";
 import BlogPost from "./pages/BlogPost";
 import { seedProductsIfEmpty } from "./lib/seed";
+import { Menu, X } from "lucide-react";
 
 export default function App() {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const location = useLocation();
 
   useEffect(() => {
     seedProductsIfEmpty().catch(console.error);
-
     const unsubscribe = onAuthStateChanged(auth, (u) => {
       setUser(u);
       setLoading(false);
     });
-
     return unsubscribe;
   }, []);
 
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [location.pathname]);
+
   if (loading) {
-    return <div className="flex h-screen w-full items-center justify-center">Loading...</div>;
+    return (
+      <div className="flex h-screen w-full items-center justify-center bg-[#0A0B0E]">
+        <div className="flex flex-col items-center gap-4">
+          <div className="w-12 h-12 rounded-xl bg-[#12141A] border border-[#22252D] flex items-center justify-center animate-pulse">
+            <span className="text-white font-bold font-serif">TH</span>
+          </div>
+          <div className="h-1 w-24 bg-[#12141A] rounded-full overflow-hidden">
+             <div className="h-full bg-[#F27D26] w-1/2 animate-[spin_2s_linear_infinite]" style={{ transformOrigin: 'left' }}></div>
+          </div>
+        </div>
+      </div>
+    );
   }
 
+  const navLinks = [
+    { name: "Home", path: "/" },
+    { name: "Products", path: "/products" },
+    { name: "Pricing", path: "/pricing" },
+    { name: "About", path: "/about" },
+    { name: "Blog", path: "/blog" }
+  ];
+
   return (
-    <div className="min-h-screen bg-[#050505] text-[#e5e5e5] font-sans flex flex-col overflow-x-hidden">
+    <div className="min-h-screen bg-[#0A0B0E] text-[#e0e0e0] font-sans flex flex-col overflow-x-hidden selection:bg-[#F27D26]/30">
       {/* Top Navbar */}
-      <header className="sticky top-0 z-50 h-20 border-b border-[#222] flex items-center justify-between px-4 sm:px-10 bg-[#0a0a0a]">
+      <header className="sticky top-0 z-50 h-20 border-b border-[#22252D] flex items-center justify-between px-4 sm:px-10 bg-[#0A0B0E]/80 backdrop-blur-md">
         <div className="w-full mx-auto max-w-7xl flex items-center justify-between">
-          <div className="flex items-center gap-4">
-            <div className="w-10 h-10 bg-[#F27D26] flex items-center justify-center rounded-sm">
-              <span className="text-black font-black text-xl">TH</span>
+          <Link to="/" className="flex items-center gap-4 group">
+            <div className="w-10 h-10 bg-[#F27D26] flex items-center justify-center rounded-xl shadow-[0_0_15px_-3px_rgba(242,125,38,0.4)] group-hover:shadow-[0_0_20px_-3px_rgba(242,125,38,0.6)] transition-all">
+              <span className="text-black font-black text-xl font-serif">TH</span>
             </div>
             <div className="flex flex-col">
               <span className="font-serif text-2xl tracking-tight text-white leading-none">TrustHash <span className="text-[#F27D26]">Solutions</span></span>
-              <span className="text-[10px] uppercase tracking-[0.3em] opacity-60 font-medium hidden sm:block mt-1">Learn • Build • Transform</span>
+              <span className="text-[10px] uppercase tracking-[0.3em] text-[#888] font-medium hidden sm:block mt-1">Learn • Build • Transform</span>
             </div>
-          </div>
-
-          <nav className="hidden md:flex gap-6 text-sm font-medium">
-            <Link to="/" className="text-[#888] hover:text-white">Home</Link>
-            <Link to="/products" className="text-[#888] hover:text-white">Products</Link>
-            <Link to="/pricing" className="text-[#888] hover:text-white">Pricing</Link>
-            <Link to="/about" className="text-[#888] hover:text-white">About</Link>
-            <Link to="/blog" className="text-[#888] hover:text-white">Blog</Link>
+          </Link>
+          
+          <nav className="hidden md:flex gap-8 text-sm font-medium">
+            {navLinks.map((link) => (
+              <Link 
+                key={link.path} 
+                to={link.path} 
+                className={`transition-colors hover:text-white ${location.pathname === link.path ? 'text-white font-semibold' : 'text-[#888]'}`}
+              >
+                {link.name}
+              </Link>
+            ))}
           </nav>
-
-          <div className="flex items-center gap-4 pl-4 border-l border-[#222]">
+          
+          <div className="flex items-center gap-4 md:border-l md:border-[#22252D] md:pl-6">
             {user ? (
               <div className="flex items-center gap-3">
-                <div className="text-right hidden sm:block">
-                  <p className="text-xs font-bold text-white">{user.displayName || "Client"}</p>
-                  <Link to="/dashboard" className="text-[10px] text-[#F27D26] hover:underline uppercase">Dashboard</Link>
+                <div className="text-right hidden md:block">
+                  <p className="text-sm font-bold text-white">{user.displayName || "Client Portal"}</p>
+                  <Link to="/dashboard" className="text-[10px] text-[#F27D26] hover:text-white transition-colors uppercase tracking-widest font-bold">Open Dashboard</Link>
                 </div>
-                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#333] to-[#111] border border-[#444] flex items-center justify-center text-white text-xs overflow-hidden">
-                   {user.photoURL ? <img src={user.photoURL} alt="User" /> : "TH"}
-                </div>
+                <Link to="/dashboard" className="w-10 h-10 rounded-full bg-[#12141A] border border-[#22252D] hover:border-[#F27D26]/50 transition-colors flex items-center justify-center text-white text-xs overflow-hidden cursor-pointer">
+                   {user.photoURL ? <img src={user.photoURL} alt="User" /> : <span className="font-serif">TH</span>}
+                </Link>
               </div>
             ) : (
-              <Link to="/login" className="text-white hover:text-[#F27D26] font-bold text-xs uppercase tracking-wider">Login</Link>
+              <Link to="/login" className="hidden md:flex h-10 items-center justify-center px-6 rounded-xl bg-white text-black font-semibold text-sm hover:bg-[#e0e0e0] transition-colors">
+                Client Login
+              </Link>
             )}
+            
+            <button className="md:hidden text-white" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
+              {mobileMenuOpen ? <X /> : <Menu />}
+            </button>
           </div>
         </div>
       </header>
+      
+      {/* Mobile Menu */}
+      {mobileMenuOpen && (
+        <div className="md:hidden fixed inset-0 top-20 z-40 bg-[#0A0B0E] border-t border-[#22252D] p-6 flex flex-col gap-6">
+          <nav className="flex flex-col gap-4 text-lg">
+            {navLinks.map((link) => (
+              <Link 
+                key={link.path} 
+                to={link.path} 
+                className={`py-2 border-b border-[#22252D]/50 ${location.pathname === link.path ? 'text-[#F27D26] font-semibold' : 'text-white'}`}
+              >
+                {link.name}
+              </Link>
+            ))}
+          </nav>
+          {!user && (
+            <Link to="/login" className="h-12 w-full flex items-center justify-center rounded-xl bg-white text-black font-semibold text-base mt-4">
+              Client Login
+            </Link>
+          )}
+        </div>
+      )}
 
       <main className="flex-1">
         <Routes>
@@ -97,14 +153,17 @@ export default function App() {
         </Routes>
       </main>
 
-      <footer className="h-12 border-t border-[#222] bg-[#0a0a0a] px-4 sm:px-8 flex items-center justify-between text-[10px] uppercase tracking-[0.2em] opacity-40 mt-auto">
-        <div>TrustHash Solutions © {new Date().getFullYear()}</div>
-        <div className="hidden md:flex gap-8">
-          <span>Global Compliance: GSTIN Enabled</span>
-          <span>Security: SSL 256-BIT</span>
+      <footer className="border-t border-[#22252D] bg-[#0A0B0E] py-8 px-4 sm:px-10 mt-auto">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+          <div className="text-[10px] uppercase tracking-[0.2em] text-[#888] font-bold">
+            TrustHash Solutions © {new Date().getFullYear()}
+          </div>
+          <div className="flex gap-6 text-[10px] uppercase tracking-[0.2em] text-[#555] font-bold">
+            <span>Global Compliance: GSTIN Enabled</span>
+            <span>Security: SSL 256-BIT</span>
+          </div>
         </div>
       </footer>
     </div>
   );
 }
-

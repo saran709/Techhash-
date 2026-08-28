@@ -150,19 +150,19 @@ export default function Checkout() {
   const totalAmount = basePrice + gstAmount;
 
   return (
-    <div className="min-h-[calc(100vh-80px)] bg-[#050505] py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-[calc(100vh-80px)] bg-[#0A0B0E] py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-3xl mx-auto">
         <h1 className="font-serif text-3xl text-white mb-8">Secure Checkout</h1>
         
         {errorMsg && (
-          <div className="bg-red-900/20 border border-red-500/50 p-4 mb-8 rounded-sm">
+          <div className="bg-red-900/20 border border-red-500/50 p-4 mb-8 rounded-xl">
             <p className="text-red-400 text-sm">{errorMsg}</p>
           </div>
         )}
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Checkout Form */}
-          <div className="bg-[#111] p-6 rounded-lg border border-[#222]">
+          <div className="bg-[#12141A] p-6 rounded-2xl border border-[#22252D]">
             <h2 className="text-xl font-bold mb-6 text-white">Billing Details</h2>
             <form id="checkout-form" onSubmit={handlePayment} className="space-y-6">
               
@@ -172,7 +172,7 @@ export default function Checkout() {
                   type="checkbox" 
                   checked={isBusiness}
                   onChange={(e) => setIsBusiness(e.target.checked)}
-                  className="h-4 w-4 text-[#F27D26] focus:ring-[#F27D26] border-[#333] bg-[#0a0a0a] rounded-sm" 
+                  className="h-4 w-4 text-[#F27D26] focus:ring-[#F27D26] border-[#333] bg-[#0A0B0E] rounded-xl" 
                 />
                 <label htmlFor="business-buyer" className="ml-3 block text-xs font-bold uppercase tracking-widest text-[#888]">
                   Registered business (GSTIN)
@@ -180,22 +180,22 @@ export default function Checkout() {
               </div>
 
               {isBusiness && (
-                <div className="space-y-4 p-4 bg-[#0a0a0a] rounded-sm border border-[#333]">
+                <div className="space-y-4 p-4 bg-[#0A0B0E] rounded-xl border border-[#22252D]">
                   <div>
-                    <label className="block text-[10px] font-bold uppercase tracking-widest text-[#888]">Company Name</label>
-                    <input type="text" required value={companyName} onChange={(e) => setCompanyName(e.target.value)} className="mt-1 w-full h-10 px-3 rounded-sm border border-[#333] bg-[#111] text-white focus:outline-none focus:ring-1 focus:ring-[#F27D26]" />
+                    <label className="block text-xs font-bold uppercase tracking-widest text-[#888]">Company Name</label>
+                    <input type="text" required value={companyName} onChange={(e) => setCompanyName(e.target.value)} className="mt-1 w-full h-10 px-3 rounded-xl border border-[#22252D] bg-[#12141A] text-white focus:outline-none focus:ring-1 focus:ring-[#F27D26]" />
                   </div>
                   <div>
-                    <label className="block text-[10px] font-bold uppercase tracking-widest text-[#888]">GSTIN</label>
-                    <input type="text" required value={gstin} onChange={(e) => setGstin(e.target.value)} placeholder="22AAAAA0000A1Z5" className="mt-1 w-full h-10 px-3 rounded-sm border border-[#333] bg-[#111] text-white focus:outline-none focus:ring-1 focus:ring-[#F27D26] uppercase placeholder:text-[#555]" />
+                    <label className="block text-xs font-bold uppercase tracking-widest text-[#888]">GSTIN</label>
+                    <input type="text" required value={gstin} onChange={(e) => setGstin(e.target.value)} placeholder="22AAAAA0000A1Z5" className="mt-1 w-full h-10 px-3 rounded-xl border border-[#22252D] bg-[#12141A] text-white focus:outline-none focus:ring-1 focus:ring-[#F27D26] uppercase placeholder:text-[#555]" />
                   </div>
                 </div>
               )}
 
-              <div className="border-t border-[#222] pt-6">
-                <h3 className="text-[10px] font-bold uppercase tracking-widest text-white mb-4">Payment Method</h3>
-                <div className="bg-[#0a0a0a] border border-[#333] p-4 rounded-sm text-sm text-[#e5e5e5]">
-                  <p className="font-bold mb-1 uppercase tracking-wider text-[10px] flex items-center gap-2">
+              <div className="border-t border-[#22252D] pt-6">
+                <h3 className="text-xs font-bold uppercase tracking-widest text-white mb-4">Payment Method</h3>
+                <div className="bg-[#0A0B0E] border border-[#22252D] p-4 rounded-xl text-sm text-[#e5e5e5]">
+                  <p className="font-bold mb-1 uppercase tracking-wider text-xs flex items-center gap-2">
                     <svg className="w-4 h-4 text-blue-500" viewBox="0 0 24 24" fill="currentColor">
                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5v-9l6 4.5-6 4.5z"/>
                     </svg>
@@ -209,18 +209,18 @@ export default function Checkout() {
 
           {/* Order Summary */}
           <div>
-            <div className="bg-[#111] p-6 rounded-lg border border-[#222] sticky top-24">
+            <div className="bg-[#12141A] p-6 rounded-2xl border border-[#22252D] sticky top-24">
               <h2 className="text-xl font-bold mb-6 text-white">Order Summary</h2>
               
               <div className="flex justify-between items-start mb-4">
                 <div>
                   <h3 className="font-bold text-white">{product.name}</h3>
-                  <p className="text-[10px] uppercase font-bold text-[#888] mt-1">{product.billing_type === 'monthly' ? 'Monthly Subscription' : 'One-time payment'}</p>
+                  <p className="text-xs uppercase font-semibold text-[#888] mt-1">{product.billing_type === 'monthly' ? 'Monthly Subscription' : 'One-time payment'}</p>
                 </div>
                 <p className="font-mono text-white text-lg tracking-tight">{formatCurrency(basePrice)}</p>
               </div>
 
-              <div className="border-t border-[#222] py-4 space-y-3 text-sm">
+              <div className="border-t border-[#22252D] py-4 space-y-3 text-sm">
                 <div className="flex justify-between text-[#888]">
                   <span>Subtotal</span>
                   <span className="font-mono">{formatCurrency(basePrice)}</span>
@@ -231,7 +231,7 @@ export default function Checkout() {
                 </div>
               </div>
 
-              <div className="border-t border-[#222] pt-4 flex justify-between items-center mb-6">
+              <div className="border-t border-[#22252D] pt-4 flex justify-between items-center mb-6">
                 <span className="font-bold text-sm uppercase tracking-widest text-white">Total</span>
                 <span className="font-mono font-bold text-2xl text-white tracking-tight">{formatCurrency(totalAmount)}</span>
               </div>
@@ -240,7 +240,7 @@ export default function Checkout() {
                 {processing ? "Processing Securely..." : "Proceed to Payment"}
               </Button>
 
-              <p className="text-[10px] uppercase text-center text-[#555] mt-4 font-bold tracking-wider leading-relaxed">
+              <p className="text-xs uppercase text-center text-[#555] mt-4 font-bold tracking-wider leading-relaxed">
                 By completing this purchase, you agree to our Terms of Service and Privacy Policy. Payments are securely processed via Razorpay.
               </p>
             </div>

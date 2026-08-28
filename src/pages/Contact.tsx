@@ -61,8 +61,8 @@ export default function Contact() {
 
   if (success) {
     return (
-      <div className="py-24 bg-[#050505] min-h-[calc(100vh-80px)] flex items-center justify-center">
-        <div className="max-w-md w-full mx-auto text-center p-8 bg-[#111] rounded-lg border border-[#222]">
+      <div className="py-24 bg-[#0A0B0E] min-h-[calc(100vh-80px)] flex items-center justify-center">
+        <div className="max-w-md w-full mx-auto text-center p-8 bg-[#12141A] rounded-3xl border border-[#22252D]">
           <div className="w-16 h-16 bg-[#F27D26]/10 text-[#F27D26] rounded-full flex items-center justify-center mx-auto mb-6">
             <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
@@ -77,16 +77,16 @@ export default function Contact() {
   }
 
   return (
-    <div className="py-24 bg-[#050505] min-h-[calc(100vh-80px)]">
+    <div className="py-24 bg-[#0A0B0E] min-h-[calc(100vh-80px)]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl mx-auto text-center mb-16">
           <h1 className="font-serif text-4xl tracking-tight text-white sm:text-5xl">Contact Us</h1>
           <p className="mt-4 text-sm sm:text-lg text-[#888]">Have questions about our products or services? Reach out and we'll get back to you.</p>
         </div>
 
-        <div className="max-w-3xl mx-auto bg-[#111] border border-[#222] rounded-lg shadow-sm overflow-hidden">
+        <div className="max-w-3xl mx-auto bg-[#12141A] border border-[#22252D] rounded-3xl shadow-sm overflow-hidden">
           <div className="grid grid-cols-1 md:grid-cols-5">
-            <div className="bg-[#0a0a0a] text-white p-8 md:col-span-2 flex flex-col justify-between border-b md:border-b-0 md:border-r border-[#222]">
+            <div className="bg-[#0A0B0E] text-white p-8 md:col-span-2 flex flex-col justify-between border-b md:border-b-0 md:border-r border-[#22252D]">
               <div>
                 <h3 className="text-xl font-bold mb-6">Get in touch</h3>
                 <p className="text-[#888] text-sm mb-8">Fill out the form and our team will get back to you within 24 hours.</p>
@@ -107,29 +107,29 @@ export default function Contact() {
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <div className="space-y-2">
-                    <label htmlFor="name" className="text-[10px] uppercase tracking-widest font-bold text-[#888]">Name *</label>
-                    <input required id="name" name="name" type="text" className="w-full flex h-10 rounded-sm border border-[#333] bg-[#0a0a0a] text-white px-3 py-2 text-sm placeholder:text-[#555] focus:outline-none focus:ring-1 focus:ring-[#F27D26]" placeholder="John Doe" />
+                    <label htmlFor="name" className="text-xs uppercase font-semibold text-[#888]">Name *</label>
+                    <input required id="name" name="name" type="text" className="w-full flex h-10 rounded-xl border border-[#22252D] hover:border-white/10 transition-colors bg-[#0A0B0E] text-white px-3 py-2 text-sm placeholder:text-[#555] focus:outline-none focus:ring-1 focus:ring-[#F27D26]" placeholder="John Doe" />
                   </div>
                   <div className="space-y-2">
-                    <label htmlFor="email" className="text-[10px] uppercase tracking-widest font-bold text-[#888]">Email *</label>
-                    <input required id="email" name="email" type="email" className="w-full flex h-10 rounded-sm border border-[#333] bg-[#0a0a0a] text-white px-3 py-2 text-sm placeholder:text-[#555] focus:outline-none focus:ring-1 focus:ring-[#F27D26]" placeholder="john@example.com" />
+                    <label htmlFor="email" className="text-xs uppercase font-semibold text-[#888]">Email *</label>
+                    <input required id="email" name="email" type="email" className="w-full flex h-10 rounded-xl border border-[#22252D] hover:border-white/10 transition-colors bg-[#0A0B0E] text-white px-3 py-2 text-sm placeholder:text-[#555] focus:outline-none focus:ring-1 focus:ring-[#F27D26]" placeholder="john@example.com" />
                   </div>
                 </div>
                 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <div className="space-y-2">
-                    <label htmlFor="phone" className="text-[10px] uppercase tracking-widest font-bold text-[#888]">Phone</label>
-                    <input id="phone" name="phone" type="tel" className="w-full flex h-10 rounded-sm border border-[#333] bg-[#0a0a0a] text-white px-3 py-2 text-sm placeholder:text-[#555] focus:outline-none focus:ring-1 focus:ring-[#F27D26]" placeholder="+91 98765 43210" />
+                    <label htmlFor="phone" className="text-xs uppercase font-semibold text-[#888]">Phone</label>
+                    <input id="phone" name="phone" type="tel" className="w-full flex h-10 rounded-xl border border-[#22252D] hover:border-white/10 transition-colors bg-[#0A0B0E] text-white px-3 py-2 text-sm placeholder:text-[#555] focus:outline-none focus:ring-1 focus:ring-[#F27D26]" placeholder="+91 98765 43210" />
                   </div>
                   <div className="space-y-2">
-                    <label htmlFor="company" className="text-[10px] uppercase tracking-widest font-bold text-[#888]">Company</label>
-                    <input id="company" name="company" type="text" className="w-full flex h-10 rounded-sm border border-[#333] bg-[#0a0a0a] text-white px-3 py-2 text-sm placeholder:text-[#555] focus:outline-none focus:ring-1 focus:ring-[#F27D26]" placeholder="Acme Inc." />
+                    <label htmlFor="company" className="text-xs uppercase font-semibold text-[#888]">Company</label>
+                    <input id="company" name="company" type="text" className="w-full flex h-10 rounded-xl border border-[#22252D] hover:border-white/10 transition-colors bg-[#0A0B0E] text-white px-3 py-2 text-sm placeholder:text-[#555] focus:outline-none focus:ring-1 focus:ring-[#F27D26]" placeholder="Acme Inc." />
                   </div>
                 </div>
 
                 <div className="space-y-2">
-                  <label htmlFor="product_interest" className="text-[10px] uppercase tracking-widest font-bold text-[#888]">Product Interest</label>
-                  <select id="product_interest" name="product_interest" value={productInterest} onChange={e => setProductInterest(e.target.value)} className="w-full flex h-10 rounded-sm border border-[#333] bg-[#0a0a0a] text-white px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-[#F27D26]">
+                  <label htmlFor="product_interest" className="text-xs uppercase font-semibold text-[#888]">Product Interest</label>
+                  <select id="product_interest" name="product_interest" value={productInterest} onChange={e => setProductInterest(e.target.value)} className="w-full flex h-10 rounded-xl border border-[#22252D] hover:border-white/10 transition-colors bg-[#0A0B0E] text-white px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-[#F27D26]">
                     <option value="General Inquiry">General Inquiry</option>
                     <option value="DAppLaunchr Starter">DAppLaunchr Starter</option>
                     <option value="DAppLaunchr Pro">DAppLaunchr Pro</option>
@@ -141,8 +141,8 @@ export default function Contact() {
                 </div>
 
                 <div className="space-y-2">
-                  <label htmlFor="message" className="text-[10px] uppercase tracking-widest font-bold text-[#888]">Message *</label>
-                  <textarea required id="message" name="message" rows={4} className="w-full flex rounded-sm border border-[#333] bg-[#0a0a0a] text-white px-3 py-2 text-sm placeholder:text-[#555] focus:outline-none focus:ring-1 focus:ring-[#F27D26]" placeholder="How can we help you?"></textarea>
+                  <label htmlFor="message" className="text-xs uppercase font-semibold text-[#888]">Message *</label>
+                  <textarea required id="message" name="message" rows={4} className="w-full flex rounded-xl border border-[#22252D] hover:border-white/10 transition-colors bg-[#0A0B0E] text-white px-3 py-2 text-sm placeholder:text-[#555] focus:outline-none focus:ring-1 focus:ring-[#F27D26]" placeholder="How can we help you?"></textarea>
                 </div>
 
                 <Button type="submit" variant="default" className="w-full" disabled={loading}>

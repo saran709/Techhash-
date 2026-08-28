@@ -96,28 +96,28 @@ export default function Admin() {
   if (!isAdmin) return null;
 
   return (
-    <div className="flex min-h-[calc(100vh-80px)] bg-[#050505]">
+    <div className="flex min-h-[calc(100vh-80px)] bg-[#0A0B0E]">
       {/* Sidebar */}
-      <aside className="w-64 bg-[#0a0a0a] border-r border-[#222] hidden md:block flex-shrink-0">
-        <div className="p-4 border-b border-[#222]">
+      <aside className="w-64 bg-[#0A0B0E] border-r border-[#22252D] hidden md:block flex-shrink-0">
+        <div className="p-4 border-b border-[#22252D]">
           <h3 className="font-bold text-white text-sm uppercase tracking-widest">Admin Portal</h3>
         </div>
         <nav className="p-4 space-y-1">
           <button 
             onClick={() => setActiveTab('leads')}
-            className={`w-full flex items-center px-3 py-2 text-xs font-bold uppercase tracking-widest rounded-sm transition-colors ${activeTab === 'leads' ? 'bg-[#111] border border-[#333] text-[#F27D26]' : 'text-[#888] hover:bg-[#111] hover:text-white'}`}
+            className={`w-full flex items-center px-3 py-2 text-xs font-bold uppercase tracking-widest rounded-xl transition-colors ${activeTab === 'leads' ? 'bg-[#12141A] border border-[#22252D] text-[#F27D26]' : 'text-[#888] hover:bg-[#12141A] hover:text-white'}`}
           >
             <MessageSquare className="mr-3 h-4 w-4" /> Leads
           </button>
           <button 
             onClick={() => setActiveTab('orders')}
-            className={`w-full flex items-center px-3 py-2 text-xs font-bold uppercase tracking-widest rounded-sm transition-colors ${activeTab === 'orders' ? 'bg-[#111] border border-[#333] text-[#F27D26]' : 'text-[#888] hover:bg-[#111] hover:text-white'}`}
+            className={`w-full flex items-center px-3 py-2 text-xs font-bold uppercase tracking-widest rounded-xl transition-colors ${activeTab === 'orders' ? 'bg-[#12141A] border border-[#22252D] text-[#F27D26]' : 'text-[#888] hover:bg-[#12141A] hover:text-white'}`}
           >
             <CreditCard className="mr-3 h-4 w-4" /> Orders
           </button>
           <button 
             onClick={() => setActiveTab('cms')}
-            className={`w-full flex items-center px-3 py-2 text-xs font-bold uppercase tracking-widest rounded-sm transition-colors ${activeTab === 'cms' ? 'bg-[#111] border border-[#333] text-[#F27D26]' : 'text-[#888] hover:bg-[#111] hover:text-white'}`}
+            className={`w-full flex items-center px-3 py-2 text-xs font-bold uppercase tracking-widest rounded-xl transition-colors ${activeTab === 'cms' ? 'bg-[#12141A] border border-[#22252D] text-[#F27D26]' : 'text-[#888] hover:bg-[#12141A] hover:text-white'}`}
           >
             <PenTool className="mr-3 h-4 w-4" /> CMS / Blog
           </button>
@@ -138,20 +138,20 @@ export default function Admin() {
         </div>
         
         {activeTab === 'cms' && showBlogForm && (
-          <div className="bg-[#111] border border-[#222] p-6 rounded-lg mb-8">
+          <div className="bg-[#12141A] border border-[#22252D] p-6 rounded-2xl mb-8">
             <h3 className="text-white font-bold mb-4">Create Blog Post</h3>
             <form onSubmit={handleBlogSubmit} className="space-y-4">
               <div>
-                <label className="block text-[10px] uppercase tracking-widest font-bold text-[#888] mb-1">Title</label>
-                <input required value={blogForm.title} onChange={e => setBlogForm({...blogForm, title: e.target.value})} className="w-full h-10 px-3 rounded-sm border border-[#333] bg-[#0a0a0a] text-white focus:outline-none focus:ring-1 focus:ring-[#F27D26]" />
+                <label className="block text-xs uppercase tracking-widest font-bold text-[#888] mb-1">Title</label>
+                <input required value={blogForm.title} onChange={e => setBlogForm({...blogForm, title: e.target.value})} className="w-full h-10 px-3 rounded-xl border border-[#22252D] bg-[#0A0B0E] text-white focus:outline-none focus:ring-1 focus:ring-[#F27D26]" />
               </div>
               <div>
-                <label className="block text-[10px] uppercase tracking-widest font-bold text-[#888] mb-1">Category</label>
-                <input value={blogForm.category} onChange={e => setBlogForm({...blogForm, category: e.target.value})} className="w-full h-10 px-3 rounded-sm border border-[#333] bg-[#0a0a0a] text-white focus:outline-none focus:ring-1 focus:ring-[#F27D26]" placeholder="e.g. Security, Web3, Announcements" />
+                <label className="block text-xs uppercase tracking-widest font-bold text-[#888] mb-1">Category</label>
+                <input value={blogForm.category} onChange={e => setBlogForm({...blogForm, category: e.target.value})} className="w-full h-10 px-3 rounded-xl border border-[#22252D] bg-[#0A0B0E] text-white focus:outline-none focus:ring-1 focus:ring-[#F27D26]" placeholder="e.g. Security, Web3, Announcements" />
               </div>
               <div>
-                <label className="block text-[10px] uppercase tracking-widest font-bold text-[#888] mb-1">Content (Markdown supported in logic, raw text for now)</label>
-                <textarea required value={blogForm.content} onChange={e => setBlogForm({...blogForm, content: e.target.value})} rows={8} className="w-full p-3 rounded-sm border border-[#333] bg-[#0a0a0a] text-white focus:outline-none focus:ring-1 focus:ring-[#F27D26]" />
+                <label className="block text-xs uppercase tracking-widest font-bold text-[#888] mb-1">Content (Markdown supported in logic, raw text for now)</label>
+                <textarea required value={blogForm.content} onChange={e => setBlogForm({...blogForm, content: e.target.value})} rows={8} className="w-full p-3 rounded-xl border border-[#22252D] bg-[#0A0B0E] text-white focus:outline-none focus:ring-1 focus:ring-[#F27D26]" />
               </div>
               <div className="flex items-center gap-2">
                 <input type="checkbox" checked={blogForm.published} onChange={e => setBlogForm({...blogForm, published: e.target.checked})} className="h-4 w-4" />
@@ -162,11 +162,11 @@ export default function Admin() {
           </div>
         )}
 
-        <div className="bg-[#111] rounded-lg border border-[#222] overflow-hidden">
+        <div className="bg-[#12141A] rounded-2xl border border-[#22252D] overflow-hidden">
           {activeTab === 'leads' && (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm text-[#888]">
-                <thead className="text-[10px] uppercase font-bold tracking-widest text-[#555] border-b border-[#222]">
+                <thead className="text-xs uppercase font-semibold tracking-widest text-[#555] border-b border-[#22252D]">
                   <tr>
                     <th className="px-6 py-4 font-normal">Name</th>
                     <th className="px-6 py-4 font-normal">Company / Email</th>
@@ -174,9 +174,9 @@ export default function Admin() {
                     <th className="px-6 py-4 font-normal">Date</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#222]">
+                <tbody className="divide-y divide-[#22252D]">
                   {leads.map(lead => (
-                    <tr key={lead.id} className="hover:bg-[#161616] transition-colors">
+                    <tr key={lead.id} className="hover:bg-[#22252D]/30 transition-colors">
                       <td className="px-6 py-4 font-bold text-white">{lead.name}</td>
                       <td className="px-6 py-4">
                         <div className="text-white">{lead.company || '-'}</div>
@@ -197,7 +197,7 @@ export default function Admin() {
           {activeTab === 'orders' && (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm text-[#888]">
-                <thead className="text-[10px] uppercase font-bold tracking-widest text-[#555] border-b border-[#222]">
+                <thead className="text-xs uppercase font-semibold tracking-widest text-[#555] border-b border-[#22252D]">
                   <tr>
                     <th className="px-6 py-4 font-normal">Order ID</th>
                     <th className="px-6 py-4 font-normal">Product</th>
@@ -206,14 +206,14 @@ export default function Admin() {
                     <th className="px-6 py-4 font-normal">Date</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#222]">
+                <tbody className="divide-y divide-[#22252D]">
                   {orders.map(order => (
-                    <tr key={order.id} className="hover:bg-[#161616] transition-colors">
+                    <tr key={order.id} className="hover:bg-[#22252D]/30 transition-colors">
                       <td className="px-6 py-4 font-mono text-xs">{order.id.slice(0, 12)}</td>
                       <td className="px-6 py-4 font-bold text-white">{order.product_id}</td>
                       <td className="px-6 py-4 font-mono text-white">{formatCurrency(order.amount)}</td>
                       <td className="px-6 py-4">
-                        <span className="inline-flex items-center px-2 py-0.5 rounded-sm text-[10px] font-bold uppercase tracking-widest bg-[#0a0a0a] border border-[#F27D26]/50 text-[#F27D26]">
+                        <span className="inline-flex items-center px-2 py-0.5 rounded-xl text-xs font-bold uppercase tracking-widest bg-[#0A0B0E] border border-[#F27D26]/50 text-[#F27D26]">
                           {order.status}
                         </span>
                       </td>
@@ -231,7 +231,7 @@ export default function Admin() {
           {activeTab === 'cms' && (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm text-[#888]">
-                <thead className="text-[10px] uppercase font-bold tracking-widest text-[#555] border-b border-[#222]">
+                <thead className="text-xs uppercase font-semibold tracking-widest text-[#555] border-b border-[#22252D]">
                   <tr>
                     <th className="px-6 py-4 font-normal">Title</th>
                     <th className="px-6 py-4 font-normal">Category</th>
@@ -240,22 +240,22 @@ export default function Admin() {
                     <th className="px-6 py-4 font-normal">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#222]">
+                <tbody className="divide-y divide-[#22252D]">
                   {blogPosts.map(post => (
-                    <tr key={post.id} className="hover:bg-[#161616] transition-colors">
+                    <tr key={post.id} className="hover:bg-[#22252D]/30 transition-colors">
                       <td className="px-6 py-4 font-bold text-white max-w-[200px] truncate">{post.title}</td>
                       <td className="px-6 py-4 text-white">{post.category}</td>
                       <td className="px-6 py-4">
-                        <span className={`inline-flex items-center px-2 py-0.5 rounded-sm text-[10px] font-bold uppercase tracking-widest bg-[#0a0a0a] border ${post.published ? 'border-[#F27D26]/50 text-[#F27D26]' : 'border-[#555] text-[#888]'}`}>
+                        <span className={`inline-flex items-center px-2 py-0.5 rounded-xl text-xs font-bold uppercase tracking-widest bg-[#0A0B0E] border ${post.published ? 'border-[#F27D26]/50 text-[#F27D26]' : 'border-[#555] text-[#888]'}`}>
                           {post.published ? 'Published' : 'Draft'}
                         </span>
                       </td>
                       <td className="px-6 py-4">{post.created_at ? formatDate(post.created_at.toDate()) : 'N/A'}</td>
                       <td className="px-6 py-4 flex gap-3">
-                        <button onClick={() => handleTogglePublish(post.id, post.published)} className="text-[10px] font-bold uppercase tracking-widest text-[#888] hover:text-white">
+                        <button onClick={() => handleTogglePublish(post.id, post.published)} className="text-xs font-bold uppercase tracking-widest text-[#888] hover:text-white">
                           {post.published ? 'Unpublish' : 'Publish'}
                         </button>
-                        <button onClick={() => handleDeletePost(post.id)} className="text-[10px] font-bold uppercase tracking-widest text-red-500 hover:text-red-400">
+                        <button onClick={() => handleDeletePost(post.id)} className="text-xs font-bold uppercase tracking-widest text-red-500 hover:text-red-400">
                           Delete
                         </button>
                       </td>

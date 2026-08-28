@@ -24,7 +24,7 @@ export default function Blog() {
   }, []);
 
   return (
-    <div className="py-24 bg-[#050505] min-h-[calc(100vh-80px)]">
+    <div className="py-24 bg-[#0A0B0E] min-h-[calc(100vh-80px)]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-16">
           <h1 className="font-serif text-4xl tracking-tight text-white sm:text-5xl">Insights & Updates</h1>
@@ -38,7 +38,7 @@ export default function Blog() {
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {posts.map(post => (
-              <Link key={post.id} to={`/blog/${post.id}`} className="group bg-[#111] border border-[#222] hover:border-[#333] rounded-lg overflow-hidden transition-all flex flex-col">
+              <Link key={post.id} to={`/blog/${post.id}`} className="group bg-[#12141A] border border-[#22252D] hover:border-[#333] rounded-3xl overflow-hidden transition-all flex flex-col">
                 <div className="p-6 flex-1 flex flex-col">
                   <div className="flex justify-between items-center mb-4 text-[10px] uppercase font-bold tracking-widest text-[#F27D26]">
                     <span>{post.category || 'General'}</span>

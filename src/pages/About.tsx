@@ -2,7 +2,7 @@ import { Link } from "react-router";
 
 export default function About() {
   return (
-    <div className="bg-[#050505] min-h-[calc(100vh-80px)] pt-20 pb-24">
+    <div className="bg-[#0A0B0E] min-h-[calc(100vh-80px)] pt-20 pb-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mx-auto text-center mb-16">
           <h1 className="font-serif text-4xl tracking-tight text-white sm:text-5xl mb-6">
@@ -14,7 +14,7 @@ export default function About() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mb-24">
-          <div className="bg-[#0a0a0a] border border-[#222] rounded-lg p-8 h-full">
+          <div className="bg-[#0A0B0E] border border-[#22252D] rounded-3xl p-8 h-full">
             <h3 className="text-xl font-bold text-white mb-4">Our Mission</h3>
             <p className="text-[#888] mb-6">
               To abstract away the complexities of decentralized technologies so that businesses can build, launch, and scale applications on the blockchain with zero friction.
@@ -36,32 +36,32 @@ export default function About() {
           </div>
           
           <div className="grid grid-cols-2 gap-4 h-full">
-            <div className="bg-[#111] border border-[#222] rounded-lg p-6 flex flex-col justify-center items-center text-center">
+            <div className="bg-[#12141A] border border-[#22252D] rounded-3xl p-6 flex flex-col justify-center items-center text-center">
               <span className="font-mono text-3xl text-white mb-2">99.9%</span>
-              <span className="text-[10px] font-bold uppercase tracking-widest text-[#888]">Uptime SLA</span>
+              <span className="text-xs uppercase font-semibold text-[#888]">Uptime SLA</span>
             </div>
-            <div className="bg-[#111] border border-[#222] rounded-lg p-6 flex flex-col justify-center items-center text-center">
+            <div className="bg-[#12141A] border border-[#22252D] rounded-3xl p-6 flex flex-col justify-center items-center text-center">
               <span className="font-mono text-3xl text-white mb-2">50M+</span>
-              <span className="text-[10px] font-bold uppercase tracking-widest text-[#888]">Transactions</span>
+              <span className="text-xs uppercase font-semibold text-[#888]">Transactions</span>
             </div>
-            <div className="bg-[#111] border border-[#222] rounded-lg p-6 flex flex-col justify-center items-center text-center">
+            <div className="bg-[#12141A] border border-[#22252D] rounded-3xl p-6 flex flex-col justify-center items-center text-center">
               <span className="font-mono text-3xl text-white mb-2">24/7</span>
-              <span className="text-[10px] font-bold uppercase tracking-widest text-[#888]">Expert Support</span>
+              <span className="text-xs uppercase font-semibold text-[#888]">Expert Support</span>
             </div>
-            <div className="bg-[#111] border border-[#222] rounded-lg p-6 flex flex-col justify-center items-center text-center">
+            <div className="bg-[#12141A] border border-[#22252D] rounded-3xl p-6 flex flex-col justify-center items-center text-center">
               <span className="font-mono text-3xl text-white mb-2">10+</span>
-              <span className="text-[10px] font-bold uppercase tracking-widest text-[#888]">Supported Chains</span>
+              <span className="text-xs uppercase font-semibold text-[#888]">Supported Chains</span>
             </div>
           </div>
         </div>
         
-        <div className="border-t border-[#222] pt-16 text-center">
+        <div className="border-t border-[#22252D] pt-16 text-center">
           <h2 className="font-serif text-3xl text-white mb-6">Ready to transform your infrastructure?</h2>
           <div className="flex items-center justify-center gap-4">
-            <Link to="/products" className="bg-white text-black hover:bg-neutral-200 h-10 px-6 inline-flex items-center justify-center rounded-sm text-xs font-bold uppercase tracking-widest transition-colors">
+            <Link to="/products" className="bg-white text-black hover:bg-neutral-200 h-10 px-6 inline-flex items-center justify-center rounded-xl text-xs font-bold uppercase tracking-widest transition-colors">
               Explore Products
             </Link>
-            <Link to="/contact" className="border border-[#333] hover:border-[#555] text-white bg-[#0a0a0a] h-10 px-6 inline-flex items-center justify-center rounded-sm text-xs font-bold uppercase tracking-widest transition-colors">
+            <Link to="/contact" className="border border-[#22252D] hover:border-[#555] text-white bg-[#0A0B0E] h-10 px-6 inline-flex items-center justify-center rounded-xl text-xs font-bold uppercase tracking-widest transition-colors">
               Contact Sales
             </Link>
           </div>

@@ -1,9 +1,9 @@
-import { Routes, Route, useNavigate, useLocation, Link } from "react-router";
 import { useEffect, useState } from "react";
+import { Routes, Route, Link, useNavigate, useLocation } from "react-router";
 import { auth, db } from "@/lib/firebase";
 import { signOut } from "firebase/auth";
-import { LayoutDashboard, Package, CreditCard, LifeBuoy, Settings, LogOut, FolderGit2, FileText, Menu, X } from "lucide-react";
 import { collection, query, where, getDocs } from "firebase/firestore";
+import { LayoutDashboard, CreditCard, Package, Settings, LogOut, Menu, X, LifeBuoy, FileText, FolderGit2 } from "lucide-react";
 import { formatCurrency, formatDate } from "@/lib/utils";
 import DashboardBilling from "./dashboard/Billing";
 import DashboardSupport from "./dashboard/Support";
@@ -38,50 +38,61 @@ const DashboardHome = () => {
     fetchData();
   }, []);
 
-  if (loading) return <div className="p-8 text-[#888] animate-pulse">Loading dashboard...</div>;
-  if (error) return <div className="p-8 text-red-500 bg-red-500/10 rounded-lg">{error}</div>;
+  if (loading) return (
+    <div className="p-8 text-[#888] animate-pulse flex flex-col gap-6">
+      <div className="h-8 w-48 bg-[#12141A] rounded-lg"></div>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="h-32 bg-[#12141A] rounded-2xl"></div>
+        <div className="h-32 bg-[#12141A] rounded-2xl"></div>
+        <div className="h-32 bg-[#12141A] rounded-2xl"></div>
+      </div>
+      <div className="h-64 bg-[#12141A] rounded-2xl"></div>
+    </div>
+  );
+  
+  if (error) return <div className="p-8 text-red-500 bg-red-500/10 border border-red-500/20 rounded-2xl">{error}</div>;
 
   return (
-    <div className="space-y-6">
-      <h2 className="font-serif text-2xl tracking-tight text-white">Welcome back, {auth.currentUser?.displayName || 'User'}</h2>
+    <div className="space-y-8">
+      <h2 className="font-serif text-3xl tracking-tight text-white">Welcome back, {auth.currentUser?.displayName || 'User'}</h2>
       
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div className="bg-[#111] p-6 rounded-lg border border-[#222]">
-          <h3 className="text-[10px] uppercase font-bold tracking-widest text-[#888]">Active Subscriptions</h3>
-          <p className="text-3xl font-mono text-white mt-2">{orders.filter(o => o.status === 'active').length}</p>
+        <div className="bg-[#12141A] p-8 rounded-2xl border border-[#22252D] hover:border-[#F27D26]/30 transition-colors shadow-sm">
+          <h3 className="text-xs uppercase font-semibold tracking-widest text-[#888]">Active Subscriptions</h3>
+          <p className="text-4xl font-serif text-white mt-4">{orders.filter(o => o.status === 'active').length}</p>
         </div>
-        <div className="bg-[#111] p-6 rounded-lg border border-[#222]">
-          <h3 className="text-[10px] uppercase font-bold tracking-widest text-[#888]">Total Orders</h3>
-          <p className="text-3xl font-mono text-white mt-2">{orders.length}</p>
+        <div className="bg-[#12141A] p-8 rounded-2xl border border-[#22252D] hover:border-white/10 transition-colors shadow-sm">
+          <h3 className="text-xs uppercase font-semibold tracking-widest text-[#888]">Total Orders</h3>
+          <p className="text-4xl font-serif text-white mt-4">{orders.length}</p>
         </div>
-        <div className="bg-[#111] p-6 rounded-lg border border-[#222]">
-          <h3 className="text-[10px] uppercase font-bold tracking-widest text-[#888]">Support Tickets</h3>
-          <p className="text-3xl font-mono text-white mt-2">{tickets.length}</p>
+        <div className="bg-[#12141A] p-8 rounded-2xl border border-[#22252D] hover:border-white/10 transition-colors shadow-sm">
+          <h3 className="text-xs uppercase font-semibold tracking-widest text-[#888]">Support Tickets</h3>
+          <p className="text-4xl font-serif text-white mt-4">{tickets.length}</p>
         </div>
       </div>
 
-      <div className="bg-[#111] rounded-lg border border-[#222] overflow-hidden">
-        <div className="px-6 py-4 border-b border-[#222]">
-          <h3 className="text-[10px] uppercase font-bold tracking-widest text-white">Recent Activity</h3>
+      <div className="bg-[#12141A] rounded-2xl border border-[#22252D] overflow-hidden shadow-sm">
+        <div className="px-8 py-5 border-b border-[#22252D]">
+          <h3 className="text-sm font-semibold text-white">Recent Activity</h3>
         </div>
-        <div className="p-6">
+        <div className="p-8">
           {orders.length === 0 ? (
-            <div className="text-center py-12">
-              <Package className="w-8 h-8 text-[#333] mx-auto mb-4" />
-              <p className="text-[#888] text-sm">No active orders or subscriptions found.</p>
-              <Link to="/products" className="inline-block mt-4 text-[#F27D26] hover:underline font-bold uppercase text-[10px] tracking-widest">Explore our products</Link>
+            <div className="text-center py-16">
+              <Package className="w-12 h-12 text-[#22252D] mx-auto mb-6" />
+              <p className="text-[#888] text-base">No active orders or subscriptions found.</p>
+              <Link to="/products" className="inline-block mt-6 text-[#F27D26] hover:text-[#d96d1f] transition-colors font-semibold uppercase text-xs tracking-widest bg-[#F27D26]/10 px-4 py-2 rounded-lg">Explore our products</Link>
             </div>
           ) : (
             <div className="space-y-4">
               {orders.slice(0, 5).map(order => (
-                <div key={order.id} className="flex justify-between items-center p-4 border border-[#222] rounded-lg bg-[#0a0a0a]">
+                <div key={order.id} className="flex justify-between items-center p-5 border border-[#22252D] rounded-xl bg-[#0A0B0E] hover:border-white/10 transition-colors">
                   <div>
-                    <p className="font-bold text-white text-sm">{order.product_id}</p>
-                    <p className="text-[10px] uppercase font-bold text-[#888] mt-1">Order #{order.id.slice(0,8).toUpperCase()} • {order.start_date ? formatDate(order.start_date.toDate()) : 'N/A'}</p>
+                    <p className="font-bold text-white text-base">{order.product_id}</p>
+                    <p className="text-xs text-[#888] mt-1 tracking-wide">Order #{order.id.slice(0,8).toUpperCase()} • {order.start_date ? formatDate(order.start_date.toDate()) : 'N/A'}</p>
                   </div>
                   <div className="text-right">
-                    <p className="font-mono text-white">{formatCurrency(order.amount || 0)}</p>
-                    <span className={`inline-flex items-center px-2 py-0.5 mt-1 rounded-sm text-[10px] font-bold uppercase tracking-widest bg-[#0a0a0a] border ${order.status === 'active' || order.status === 'paid' ? 'border-[#F27D26]/50 text-[#F27D26]' : 'border-neutral-500/50 text-neutral-400'}`}>
+                    <p className="font-mono text-white font-semibold text-lg">{formatCurrency(order.amount || 0)}</p>
+                    <span className={`inline-flex items-center px-3 py-1 mt-2 rounded-full text-[10px] font-bold uppercase tracking-widest ${order.status === 'active' || order.status === 'paid' ? 'bg-[#F27D26]/10 text-[#F27D26]' : 'bg-white/5 text-[#888]'}`}>
                       {order.status}
                     </span>
                   </div>
@@ -125,61 +136,67 @@ export default function Dashboard() {
     return false;
   };
 
-  const navClass = (path: string) => `flex items-center px-3 py-2 text-xs font-bold uppercase tracking-widest rounded-sm transition-colors ${isActive(path) ? 'bg-[#111] border border-[#333] text-[#F27D26]' : 'text-[#888] hover:bg-[#111] hover:text-white'}`;
+  const navClass = (path: string) => `flex items-center px-4 py-3 text-sm font-semibold rounded-xl transition-all ${isActive(path) ? 'bg-[#22252D] text-white shadow-sm' : 'text-[#888] hover:bg-[#12141A] hover:text-white'}`;
 
   return (
-    <div className="flex flex-col md:flex-row min-h-[calc(100vh-80px)] bg-[#050505]">
+    <div className="flex flex-col md:flex-row min-h-[calc(100vh-80px)] bg-[#0A0B0E]">
       {/* Mobile Header */}
-      <div className="md:hidden flex items-center justify-between p-4 bg-[#0a0a0a] border-b border-[#222]">
-        <span className="font-serif text-white tracking-tight">Client Portal</span>
-        <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="text-[#888] hover:text-white">
-          {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+      <div className="md:hidden flex items-center justify-between p-4 bg-[#12141A] border-b border-[#22252D]">
+        <span className="font-serif text-white tracking-tight text-lg">Client Portal</span>
+        <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="text-[#888] hover:text-white p-2 rounded-lg bg-[#22252D]/50">
+          {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
       </div>
 
       {/* Sidebar */}
-      <aside className={`w-full md:w-64 bg-[#0a0a0a] border-r border-[#222] flex-shrink-0 transition-all ${mobileMenuOpen ? 'block' : 'hidden md:block'}`}>
-        <nav className="p-4 space-y-1">
+      <aside className={`w-full md:w-72 bg-[#12141A] border-r border-[#22252D] flex-shrink-0 transition-all ${mobileMenuOpen ? 'block' : 'hidden md:block'}`}>
+        <nav className="p-6 space-y-2">
+          <div className="mb-8 hidden md:block">
+            <p className="text-xs font-bold uppercase tracking-widest text-[#555] mb-4 px-4">Menu</p>
+          </div>
           <Link to="/dashboard" className={navClass("/dashboard")}>
-            <LayoutDashboard className="mr-3 h-4 w-4" /> Dashboard
+            <LayoutDashboard className="mr-3 h-5 w-5" /> Dashboard
           </Link>
           <Link to="/dashboard/products" className={navClass("/dashboard/products")}>
-            <Package className="mr-3 h-4 w-4" /> My Products
+            <Package className="mr-3 h-5 w-5" /> Subscriptions
           </Link>
           <Link to="/dashboard/projects" className={navClass("/dashboard/projects")}>
-            <FolderGit2 className="mr-3 h-4 w-4" /> My Projects
+            <FolderGit2 className="mr-3 h-5 w-5" /> Projects
           </Link>
           <Link to="/dashboard/billing" className={navClass("/dashboard/billing")}>
-            <CreditCard className="mr-3 h-4 w-4" /> Billing & Invoices
+            <CreditCard className="mr-3 h-5 w-5" /> Billing
           </Link>
           <Link to="/dashboard/documents" className={navClass("/dashboard/documents")}>
-            <FileText className="mr-3 h-4 w-4" /> Secure Documents
+            <FileText className="mr-3 h-5 w-5" /> Documents
           </Link>
           <Link to="/dashboard/support" className={navClass("/dashboard/support")}>
-            <LifeBuoy className="mr-3 h-4 w-4" /> Support
+            <LifeBuoy className="mr-3 h-5 w-5" /> Support
           </Link>
-          <Link to="/dashboard/settings" className={navClass("/dashboard/settings")}>
-            <Settings className="mr-3 h-4 w-4" /> Settings
-          </Link>
-          
-          <button onClick={handleLogout} className="flex w-full items-center px-3 py-2 text-xs font-bold uppercase tracking-widest rounded-sm text-[#ef4444] hover:bg-red-950/30 transition-colors mt-8">
-            <LogOut className="mr-3 h-4 w-4" /> Logout
-          </button>
+          <div className="pt-6 mt-6 border-t border-[#22252D]">
+            <Link to="/dashboard/settings" className={navClass("/dashboard/settings")}>
+              <Settings className="mr-3 h-5 w-5" /> Settings
+            </Link>
+            <button onClick={handleLogout} className="flex w-full items-center px-4 py-3 text-sm font-semibold rounded-xl text-red-400 hover:bg-red-500/10 hover:text-red-300 transition-colors mt-2">
+              <LogOut className="mr-3 h-5 w-5" /> Logout
+            </button>
+          </div>
         </nav>
       </aside>
 
       {/* Main Content */}
-      <main className="flex-1 overflow-y-auto p-4 md:p-8">
-        <Routes>
-          <Route path="/" element={<DashboardHome />} />
-          <Route path="/products" element={<DashboardProducts />} />
-          <Route path="/projects/*" element={<DashboardProjects />} />
-          <Route path="/billing" element={<DashboardBilling />} />
-          <Route path="/documents" element={<DashboardDocuments />} />
-          <Route path="/support" element={<DashboardSupport />} />
-          <Route path="/settings" element={<DashboardSettings />} />
-          <Route path="*" element={<DashboardHome />} />
-        </Routes>
+      <main className="flex-1 overflow-y-auto p-4 md:p-10 lg:p-12">
+        <div className="max-w-6xl mx-auto">
+          <Routes>
+            <Route path="/" element={<DashboardHome />} />
+            <Route path="/products" element={<DashboardProducts />} />
+            <Route path="/projects/*" element={<DashboardProjects />} />
+            <Route path="/billing" element={<DashboardBilling />} />
+            <Route path="/documents" element={<DashboardDocuments />} />
+            <Route path="/support" element={<DashboardSupport />} />
+            <Route path="/settings" element={<DashboardSettings />} />
+            <Route path="*" element={<DashboardHome />} />
+          </Routes>
+        </div>
       </main>
     </div>
   );

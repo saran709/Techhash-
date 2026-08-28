@@ -31,19 +31,19 @@ export default function ProductDetails() {
   if (!product) return <div className="flex h-screen items-center justify-center text-[#888]">Product not found.</div>;
 
   return (
-    <div className="bg-[#050505] min-h-[calc(100vh-80px)] py-24">
+    <div className="bg-[#0A0B0E] min-h-[calc(100vh-80px)] py-24">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <div className="mb-8">
-          <Link to="/products" className="text-[10px] font-bold uppercase tracking-widest text-[#F27D26] hover:underline">
+          <Link to="/products" className="text-xs font-bold uppercase tracking-widest text-[#F27D26] hover:underline">
             &larr; Back to Products
           </Link>
         </div>
 
-        <div className="bg-[#111] rounded-lg border border-[#222] p-8 md:p-12">
+        <div className="bg-[#12141A] rounded-2xl border border-[#22252D] p-8 md:p-12">
           <div className="flex justify-between items-start flex-col md:flex-row gap-8 mb-12">
             <div className="flex-1">
               {product.tier && (
-                <span className="inline-block px-3 py-1 bg-[#1a1410] border border-[#F27D26]/30 text-[#F27D26] text-[10px] uppercase font-bold tracking-widest rounded-sm mb-4">
+                <span className="inline-block px-3 py-1 bg-[#1a1410] border border-[#F27D26]/30 text-[#F27D26] text-xs uppercase font-semibold tracking-widest rounded-xl mb-4">
                   {product.tier === 'addon' ? 'Add-on / Service' : `${product.tier} Tier`}
                 </span>
               )}
@@ -51,11 +51,11 @@ export default function ProductDetails() {
               <p className="text-[#888] text-lg leading-relaxed">{product.description}</p>
             </div>
             
-            <div className="bg-[#0a0a0a] p-6 rounded-lg border border-[#333] min-w-[280px]">
+            <div className="bg-[#0A0B0E] p-6 rounded-2xl border border-[#22252D] min-w-[280px]">
               <div className="flex items-baseline gap-x-2 mb-2">
                 <span className="text-4xl font-mono tracking-tight text-white">{formatCurrency(product.price)}</span>
               </div>
-              <p className="text-[10px] font-bold uppercase tracking-widest text-[#555] mb-6">
+              <p className="text-xs font-bold uppercase tracking-widest text-[#555] mb-6">
                 {product.billing_type === "monthly" ? 'Billed Monthly' : 'One-time Payment'}
               </p>
               
@@ -64,11 +64,11 @@ export default function ProductDetails() {
                   Purchase Now
                 </Button>
               </Link>
-              <p className="text-center text-[#555] text-[10px] uppercase tracking-widest font-bold mt-4">Secure checkout via Stripe/Razorpay</p>
+              <p className="text-center text-[#555] text-xs uppercase tracking-widest font-bold mt-4">Secure checkout via Stripe/Razorpay</p>
             </div>
           </div>
 
-          <div className="border-t border-[#222] pt-12">
+          <div className="border-t border-[#22252D] pt-12">
             <h2 className="text-xl font-bold text-white mb-6">Included Features</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {product.features?.map((feature: string, i: number) => (

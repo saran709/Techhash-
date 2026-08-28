@@ -70,19 +70,19 @@ export default function DashboardSupport() {
         </Button>
       </div>
       
-      {error && <div className="p-4 text-red-500 bg-red-500/10 rounded-lg">{error}</div>}
+      {error && <div className="p-4 text-red-500 bg-red-500/10 rounded-2xl">{error}</div>}
 
       {showForm && (
-        <div className="bg-[#111] rounded-lg border border-[#222] p-6 mb-6">
-          <h3 className="text-[10px] uppercase font-bold tracking-widest text-white mb-4">Create New Ticket</h3>
+        <div className="bg-[#12141A] rounded-2xl border border-[#22252D] p-6 mb-6">
+          <h3 className="text-xs uppercase font-semibold tracking-widest text-white mb-4">Create New Ticket</h3>
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-[10px] font-bold uppercase tracking-widest text-[#888] mb-1">Subject</label>
-              <input required value={subject} onChange={(e) => setSubject(e.target.value)} type="text" className="w-full h-10 px-3 rounded-sm border border-[#333] bg-[#0a0a0a] text-white focus:outline-none focus:ring-1 focus:ring-[#F27D26]" placeholder="Issue subject" />
+              <label className="block text-xs font-bold uppercase tracking-widest text-[#888] mb-1">Subject</label>
+              <input required value={subject} onChange={(e) => setSubject(e.target.value)} type="text" className="w-full h-10 px-3 rounded-xl border border-[#22252D] bg-[#0A0B0E] text-white focus:outline-none focus:ring-1 focus:ring-[#F27D26]" placeholder="Issue subject" />
             </div>
             <div>
-              <label className="block text-[10px] font-bold uppercase tracking-widest text-[#888] mb-1">Message</label>
-              <textarea required value={message} onChange={(e) => setMessage(e.target.value)} rows={4} className="w-full p-3 rounded-sm border border-[#333] bg-[#0a0a0a] text-white focus:outline-none focus:ring-1 focus:ring-[#F27D26]" placeholder="Describe your issue..." />
+              <label className="block text-xs font-bold uppercase tracking-widest text-[#888] mb-1">Message</label>
+              <textarea required value={message} onChange={(e) => setMessage(e.target.value)} rows={4} className="w-full p-3 rounded-xl border border-[#22252D] bg-[#0A0B0E] text-white focus:outline-none focus:ring-1 focus:ring-[#F27D26]" placeholder="Describe your issue..." />
             </div>
             <Button type="submit" disabled={submitting}>
               {submitting ? "Submitting..." : "Submit Ticket"}
@@ -91,9 +91,9 @@ export default function DashboardSupport() {
         </div>
       )}
 
-      <div className="bg-[#111] rounded-lg border border-[#222] overflow-hidden">
-        <div className="px-6 py-4 border-b border-[#222]">
-          <h3 className="text-[10px] uppercase font-bold tracking-widest text-white">Your Tickets</h3>
+      <div className="bg-[#12141A] rounded-2xl border border-[#22252D] overflow-hidden">
+        <div className="px-6 py-4 border-b border-[#22252D]">
+          <h3 className="text-xs uppercase font-semibold tracking-widest text-white">Your Tickets</h3>
         </div>
         <div className="p-6">
           {tickets.length === 0 ? (
@@ -105,15 +105,15 @@ export default function DashboardSupport() {
           ) : (
             <div className="space-y-4">
               {tickets.map(ticket => (
-                <div key={ticket.id} className="p-4 border border-[#222] rounded-lg bg-[#0a0a0a]">
+                <div key={ticket.id} className="p-4 border border-[#22252D] rounded-2xl bg-[#0A0B0E]">
                   <div className="flex justify-between items-start mb-2">
                     <h4 className="font-bold text-white text-sm">{ticket.subject}</h4>
-                    <span className={`inline-flex items-center px-2 py-0.5 rounded-sm text-[10px] font-bold uppercase tracking-widest bg-[#0a0a0a] border ${ticket.status === 'open' ? 'border-[#F27D26]/50 text-[#F27D26]' : 'border-neutral-500/50 text-neutral-400'}`}>
+                    <span className={`inline-flex items-center px-2 py-0.5 rounded-xl text-xs font-bold uppercase tracking-widest bg-[#0A0B0E] border ${ticket.status === 'open' ? 'border-[#F27D26]/50 text-[#F27D26]' : 'border-neutral-500/50 text-neutral-400'}`}>
                       {ticket.status}
                     </span>
                   </div>
                   <p className="text-sm text-[#888] line-clamp-2 mb-3">{ticket.message}</p>
-                  <p className="text-[10px] uppercase font-bold text-[#555]">
+                  <p className="text-xs uppercase font-semibold text-[#555]">
                     {ticket.created_at ? formatDate(ticket.created_at.toDate()) : 'Just now'} • Ticket #{ticket.id.slice(0,8).toUpperCase()}
                   </p>
                 </div>

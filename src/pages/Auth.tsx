@@ -72,8 +72,8 @@ export default function Auth() {
   };
 
   return (
-    <div className="min-h-[calc(100vh-80px)] flex items-center justify-center bg-[#050505] py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-md w-full bg-[#111] p-8 border border-[#222] rounded-lg">
+    <div className="min-h-[calc(100vh-80px)] flex items-center justify-center bg-[#0A0B0E] py-12 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-md w-full bg-[#12141A] p-8 border border-[#22252D] rounded-3xl">
         <div className="text-center mb-8">
           <h2 className="font-serif text-3xl text-white">
             {isReset ? "Reset Password" : isLogin ? "Welcome back" : "Create your account"}
@@ -84,31 +84,31 @@ export default function Auth() {
         </div>
 
         <form className="space-y-6" onSubmit={handleAuth}>
-          {error && <div className="p-3 bg-red-950 border border-red-900 text-red-500 text-sm rounded-sm font-medium">{error}</div>}
-          {msg && <div className="p-3 bg-green-950 border border-green-900 text-green-500 text-sm rounded-sm font-medium">{msg}</div>}
+          {error && <div className="p-3 bg-red-950 border border-red-900 text-red-500 text-sm rounded-xl font-medium">{error}</div>}
+          {msg && <div className="p-3 bg-green-950 border border-green-900 text-green-500 text-sm rounded-xl font-medium">{msg}</div>}
 
           {!isLogin && !isReset && (
             <div>
-              <label className="block text-[10px] font-bold uppercase tracking-widest text-[#888]">Full Name</label>
-              <input type="text" required value={name} onChange={(e) => setName(e.target.value)} className="mt-1 w-full h-10 px-3 rounded-sm border border-[#333] bg-[#0a0a0a] text-white focus:outline-none focus:ring-1 focus:ring-[#F27D26]" />
+              <label className="block text-xs font-bold uppercase tracking-widest text-[#888]">Full Name</label>
+              <input type="text" required value={name} onChange={(e) => setName(e.target.value)} className="mt-1 w-full h-10 px-3 rounded-xl border border-[#22252D] hover:border-white/10 transition-colors bg-[#0A0B0E] text-white focus:outline-none focus:ring-1 focus:ring-[#F27D26]" />
             </div>
           )}
 
           <div>
-            <label className="block text-[10px] font-bold uppercase tracking-widest text-[#888]">Email address</label>
-            <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="mt-1 w-full h-10 px-3 rounded-sm border border-[#333] bg-[#0a0a0a] text-white focus:outline-none focus:ring-1 focus:ring-[#F27D26]" />
+            <label className="block text-xs font-bold uppercase tracking-widest text-[#888]">Email address</label>
+            <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="mt-1 w-full h-10 px-3 rounded-xl border border-[#22252D] hover:border-white/10 transition-colors bg-[#0A0B0E] text-white focus:outline-none focus:ring-1 focus:ring-[#F27D26]" />
           </div>
 
           {!isReset && (
             <div>
-              <label className="block text-[10px] font-bold uppercase tracking-widest text-[#888]">Password</label>
-              <input type="password" required value={password} onChange={(e) => setPassword(e.target.value)} className="mt-1 w-full h-10 px-3 rounded-sm border border-[#333] bg-[#0a0a0a] text-white focus:outline-none focus:ring-1 focus:ring-[#F27D26]" />
+              <label className="block text-xs font-bold uppercase tracking-widest text-[#888]">Password</label>
+              <input type="password" required value={password} onChange={(e) => setPassword(e.target.value)} className="mt-1 w-full h-10 px-3 rounded-xl border border-[#22252D] hover:border-white/10 transition-colors bg-[#0A0B0E] text-white focus:outline-none focus:ring-1 focus:ring-[#F27D26]" />
             </div>
           )}
 
           {isLogin && !isReset && (
             <div className="flex items-center justify-end">
-              <button type="button" onClick={() => setIsReset(true)} className="text-[10px] uppercase font-bold text-[#F27D26] hover:text-[#e06c1c]">
+              <button type="button" onClick={() => setIsReset(true)} className="text-xs uppercase font-bold text-[#F27D26] hover:text-[#e06c1c]">
                 Forgot your password?
               </button>
             </div>
@@ -125,8 +125,8 @@ export default function Auth() {
               <div className="absolute inset-0 flex items-center">
                 <div className="w-full border-t border-[#333]" />
               </div>
-              <div className="relative flex justify-center text-[10px] uppercase font-bold tracking-widest">
-                <span className="px-2 bg-[#111] text-[#555]">Or continue with</span>
+              <div className="relative flex justify-center text-xs uppercase font-bold tracking-widest">
+                <span className="px-2 bg-[#12141A] text-[#555]">Or continue with</span>
               </div>
             </div>
 

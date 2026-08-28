@@ -28,7 +28,7 @@ function ProjectList() {
   }, []);
 
   if (loading) return <div className="p-8 text-[#888] animate-pulse">Loading projects...</div>;
-  if (error) return <div className="p-8 text-red-500 bg-red-500/10 rounded-lg">{error}</div>;
+  if (error) return <div className="p-8 text-red-500 bg-red-500/10 rounded-2xl">{error}</div>;
 
   return (
     <div className="space-y-6">
@@ -36,9 +36,9 @@ function ProjectList() {
         <h2 className="font-serif text-2xl tracking-tight text-white">My Projects</h2>
       </div>
       
-      <div className="bg-[#111] rounded-lg border border-[#222] overflow-hidden">
-        <div className="px-6 py-4 border-b border-[#222]">
-          <h3 className="text-[10px] uppercase font-bold tracking-widest text-white">Active Projects</h3>
+      <div className="bg-[#12141A] rounded-2xl border border-[#22252D] overflow-hidden">
+        <div className="px-6 py-4 border-b border-[#22252D]">
+          <h3 className="text-xs uppercase font-semibold tracking-widest text-white">Active Projects</h3>
         </div>
         <div className="p-6">
           {projects.length === 0 ? (
@@ -54,15 +54,15 @@ function ProjectList() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {projects.map(project => (
                 <Link key={project.id} to={`/dashboard/projects/${project.id}`} className="block group">
-                  <div className="p-5 border border-[#222] rounded-lg bg-[#0a0a0a] group-hover:border-[#F27D26]/50 transition-colors h-full flex flex-col">
+                  <div className="p-5 border border-[#22252D] rounded-2xl bg-[#0A0B0E] group-hover:border-[#F27D26]/50 transition-colors h-full flex flex-col">
                     <div className="flex justify-between items-start mb-2">
                       <h4 className="font-bold text-white group-hover:text-[#F27D26] transition-colors">{project.name}</h4>
-                      <span className="inline-flex items-center px-2 py-0.5 rounded-sm text-[10px] font-bold uppercase tracking-widest bg-[#111] border border-[#F27D26]/50 text-[#F27D26]">
+                      <span className="inline-flex items-center px-2 py-0.5 rounded-xl text-xs font-bold uppercase tracking-widest bg-[#12141A] border border-[#F27D26]/50 text-[#F27D26]">
                         {project.status || 'Provisioning'}
                       </span>
                     </div>
                     <p className="text-xs text-[#888] mb-6 flex-1 line-clamp-2">{project.description}</p>
-                    <div className="flex justify-between items-center text-[10px] uppercase font-bold tracking-widest text-[#555]">
+                    <div className="flex justify-between items-center text-xs uppercase font-semibold tracking-widest text-[#555]">
                       <span>Created: {project.created_at ? formatDate(project.created_at.toDate()) : 'Recent'}</span>
                       <span className="text-[#F27D26] opacity-0 group-hover:opacity-100 transition-opacity">View Details &rarr;</span>
                     </div>
@@ -121,7 +121,7 @@ function ProjectDetail() {
         <Button variant="outline" size="sm" onClick={() => navigate("/dashboard/projects")}>
           <ArrowLeft className="w-4 h-4 mr-2" /> Back to Projects
         </Button>
-        <div className="p-8 text-red-500 bg-red-500/10 rounded-lg">{error || "Project not found"}</div>
+        <div className="p-8 text-red-500 bg-red-500/10 rounded-2xl">{error || "Project not found"}</div>
       </div>
     );
   }
@@ -132,13 +132,13 @@ function ProjectDetail() {
         <ArrowLeft className="w-4 h-4 mr-2" /> Back to Projects
       </Button>
 
-      <div className="bg-[#111] rounded-lg border border-[#222] overflow-hidden">
-        <div className="px-6 py-6 border-b border-[#222] flex justify-between items-start">
+      <div className="bg-[#12141A] rounded-2xl border border-[#22252D] overflow-hidden">
+        <div className="px-6 py-6 border-b border-[#22252D] flex justify-between items-start">
           <div>
             <h2 className="font-serif text-2xl tracking-tight text-white mb-2">{project.name}</h2>
             <p className="text-[#888] text-sm">{project.description}</p>
           </div>
-          <span className="inline-flex items-center px-3 py-1 rounded-sm text-xs font-bold uppercase tracking-widest bg-[#0a0a0a] border border-[#F27D26]/50 text-[#F27D26]">
+          <span className="inline-flex items-center px-3 py-1 rounded-xl text-xs font-bold uppercase tracking-widest bg-[#0A0B0E] border border-[#F27D26]/50 text-[#F27D26]">
             {project.status || 'Provisioning'}
           </span>
         </div>
@@ -146,8 +146,8 @@ function ProjectDetail() {
         <div className="p-6 grid grid-cols-1 md:grid-cols-2 gap-8">
           <div className="space-y-6">
             <div>
-              <h3 className="text-[10px] uppercase font-bold tracking-widest text-[#555] mb-2">Project Details</h3>
-              <div className="space-y-3 bg-[#0a0a0a] p-4 rounded-sm border border-[#222]">
+              <h3 className="text-xs uppercase font-semibold tracking-widest text-[#555] mb-2">Project Details</h3>
+              <div className="space-y-3 bg-[#0A0B0E] p-4 rounded-xl border border-[#22252D]">
                 <div className="flex justify-between">
                   <span className="text-xs text-[#888]">Created</span>
                   <span className="text-xs font-mono text-white">{project.created_at ? formatDate(project.created_at.toDate()) : 'N/A'}</span>
@@ -166,12 +166,12 @@ function ProjectDetail() {
           
           <div className="space-y-6">
             <div>
-              <h3 className="text-[10px] uppercase font-bold tracking-widest text-[#555] mb-2">Environments</h3>
+              <h3 className="text-xs uppercase font-semibold tracking-widest text-[#555] mb-2">Environments</h3>
               <div className="space-y-3">
-                <div className="flex justify-between items-center p-3 border border-[#222] rounded-sm bg-[#0a0a0a]">
+                <div className="flex justify-between items-center p-3 border border-[#22252D] rounded-xl bg-[#0A0B0E]">
                   <div>
                     <p className="text-xs font-bold text-white mb-1">Production</p>
-                    <p className="text-[10px] text-[#888] font-mono">{project.production_url || 'Pending deployment'}</p>
+                    <p className="text-xs text-[#888] font-mono">{project.production_url || 'Pending deployment'}</p>
                   </div>
                   {project.production_url && (
                     <Button size="sm" variant="outline" asChild>
@@ -182,10 +182,10 @@ function ProjectDetail() {
                   )}
                 </div>
                 
-                <div className="flex justify-between items-center p-3 border border-[#222] rounded-sm bg-[#0a0a0a]">
+                <div className="flex justify-between items-center p-3 border border-[#22252D] rounded-xl bg-[#0A0B0E]">
                   <div>
                     <p className="text-xs font-bold text-white mb-1">Staging</p>
-                    <p className="text-[10px] text-[#888] font-mono">{project.staging_url || 'Pending deployment'}</p>
+                    <p className="text-xs text-[#888] font-mono">{project.staging_url || 'Pending deployment'}</p>
                   </div>
                   {project.staging_url && (
                     <Button size="sm" variant="outline" asChild>

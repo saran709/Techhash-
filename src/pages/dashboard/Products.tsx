@@ -88,11 +88,11 @@ export default function DashboardProducts() {
         </Button>
       </div>
       
-      {error && <div className="p-4 text-red-500 bg-red-500/10 rounded-lg text-sm">{error}</div>}
-      {success && <div className="p-4 text-green-500 bg-green-900/20 border border-green-500/50 rounded-lg text-sm">{success}</div>}
+      {error && <div className="p-4 text-red-500 bg-red-500/10 rounded-2xl text-sm">{error}</div>}
+      {success && <div className="p-4 text-green-500 bg-green-900/20 border border-green-500/50 rounded-2xl text-sm">{success}</div>}
 
       {orders.length === 0 ? (
-        <div className="bg-[#111] p-12 text-center rounded-lg border border-[#222]">
+        <div className="bg-[#12141A] p-12 text-center rounded-2xl border border-[#22252D]">
           <Package className="w-8 h-8 text-[#333] mx-auto mb-4" />
           <h3 className="text-white font-bold mb-2">No Active Subscriptions</h3>
           <p className="text-[#888] text-sm mb-6">You haven't purchased any TrustHash products yet.</p>
@@ -107,10 +107,10 @@ export default function DashboardProducts() {
             const isSubscription = order.type === 'subscription';
             const isActive = order.status === 'active' || order.status === 'paid';
             return (
-              <div key={order.id} className="bg-[#111] rounded-lg border border-[#222] p-6 flex flex-col md:flex-row justify-between md:items-center gap-6">
+              <div key={order.id} className="bg-[#12141A] rounded-2xl border border-[#22252D] p-6 flex flex-col md:flex-row justify-between md:items-center gap-6">
                 <div>
                   <h3 className="text-lg font-bold text-white">{product ? product.name : order.product_id}</h3>
-                  <div className="flex flex-wrap gap-4 mt-2 text-[10px] uppercase font-bold text-[#888] tracking-widest">
+                  <div className="flex flex-wrap gap-4 mt-2 text-xs uppercase font-semibold text-[#888] tracking-widest">
                     <span>Order: #{order.id.slice(0, 8).toUpperCase()}</span>
                     <span>•</span>
                     <span>Started: {order.start_date ? formatDate(order.start_date.toDate()) : 'N/A'}</span>
@@ -132,7 +132,7 @@ export default function DashboardProducts() {
                 <div className="flex items-center gap-4">
                   <div className="text-right">
                     <p className="font-mono text-white font-bold">{formatCurrency(order.amount || 0)}</p>
-                    <span className={`inline-flex items-center px-2 py-0.5 mt-1 rounded-sm text-[10px] font-bold uppercase tracking-widest bg-[#0a0a0a] border ${isActive ? 'border-[#F27D26]/50 text-[#F27D26]' : 'border-neutral-500/50 text-neutral-400'}`}>
+                    <span className={`inline-flex items-center px-2 py-0.5 mt-1 rounded-xl text-xs font-bold uppercase tracking-widest bg-[#0A0B0E] border ${isActive ? 'border-[#F27D26]/50 text-[#F27D26]' : 'border-neutral-500/50 text-neutral-400'}`}>
                       {order.status}
                     </span>
                   </div>

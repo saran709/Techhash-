@@ -26,7 +26,7 @@ export default function DashboardDocuments() {
   }, []);
 
   if (loading) return <div className="p-8 text-[#888] animate-pulse">Loading documents...</div>;
-  if (error) return <div className="p-8 text-red-500 bg-red-500/10 rounded-lg">{error}</div>;
+  if (error) return <div className="p-8 text-red-500 bg-red-500/10 rounded-2xl">{error}</div>;
 
   return (
     <div className="space-y-6">
@@ -34,9 +34,9 @@ export default function DashboardDocuments() {
         <h2 className="font-serif text-2xl tracking-tight text-white">Secure Documents</h2>
       </div>
       
-      <div className="bg-[#111] rounded-lg border border-[#222] overflow-hidden">
-        <div className="px-6 py-4 border-b border-[#222]">
-          <h3 className="text-[10px] uppercase font-bold tracking-widest text-white">Files & Contracts</h3>
+      <div className="bg-[#12141A] rounded-2xl border border-[#22252D] overflow-hidden">
+        <div className="px-6 py-4 border-b border-[#22252D]">
+          <h3 className="text-xs uppercase font-semibold tracking-widest text-white">Files & Contracts</h3>
         </div>
         <div className="p-6">
           {documents.length === 0 ? (
@@ -48,13 +48,13 @@ export default function DashboardDocuments() {
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {documents.map(doc => (
-                <div key={doc.id} className="p-4 border border-[#222] rounded-lg bg-[#0a0a0a] flex items-start gap-4 hover:border-[#333] transition-colors group cursor-pointer" onClick={() => alert("Downloading document...")}>
-                  <div className="w-10 h-10 rounded-sm bg-[#111] border border-[#222] flex items-center justify-center flex-shrink-0 group-hover:border-[#F27D26]/50 transition-colors">
+                <div key={doc.id} className="p-4 border border-[#22252D] rounded-2xl bg-[#0A0B0E] flex items-start gap-4 hover:border-[#333] transition-colors group cursor-pointer" onClick={() => alert("Downloading document...")}>
+                  <div className="w-10 h-10 rounded-xl bg-[#12141A] border border-[#22252D] flex items-center justify-center flex-shrink-0 group-hover:border-[#F27D26]/50 transition-colors">
                     <FileText className="w-5 h-5 text-[#888] group-hover:text-[#F27D26] transition-colors" />
                   </div>
                   <div className="flex-1 min-w-0">
                     <h4 className="text-sm font-bold text-white truncate">{doc.title}</h4>
-                    <p className="text-[10px] text-[#555] uppercase tracking-widest mt-1">
+                    <p className="text-xs text-[#555] uppercase tracking-widest mt-1">
                       {doc.created_at ? formatDate(doc.created_at.toDate()) : 'Recent'}
                     </p>
                   </div>

@@ -4,7 +4,7 @@ import { collection, getDocs, query, orderBy } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 import { formatCurrency } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { Check } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 
 interface Product {
   id: string;
@@ -39,48 +39,64 @@ export default function Pricing() {
   }, []);
 
   if (loading) {
-    return <div className="flex h-[60vh] items-center justify-center">Loading pricing...</div>;
+    return (
+      <div className="flex h-screen w-full items-center justify-center bg-[#0A0B0E]">
+        <div className="flex flex-col items-center gap-4">
+          <div className="w-12 h-12 rounded-xl bg-[#12141A] border border-[#22252D] flex items-center justify-center animate-pulse">
+            <span className="text-white font-bold font-serif">TH</span>
+          </div>
+          <div className="h-1 w-24 bg-[#12141A] rounded-full overflow-hidden">
+             <div className="h-full bg-[#F27D26] w-1/2 animate-[spin_2s_linear_infinite]" style={{ transformOrigin: 'left' }}></div>
+          </div>
+        </div>
+      </div>
+    );
   }
 
   const mainProducts = products.filter(p => p.tier !== "addon");
   const addons = products.filter(p => p.tier === "addon");
 
   return (
-    <div className="py-24 bg-[#050505] min-h-screen">
+    <div className="py-24 sm:py-32 bg-[#0A0B0E] min-h-screen">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <h1 className="font-serif text-4xl tracking-tight text-white sm:text-5xl">Transparent Pricing</h1>
-          <p className="mt-4 text-sm sm:text-lg text-[#888]">Choose the right plan for your team's needs.</p>
+        <div className="text-center max-w-3xl mx-auto mb-20">
+          <h1 className="font-serif text-4xl tracking-tight text-white sm:text-6xl mb-6">Transparent Pricing</h1>
+          <p className="text-base sm:text-xl text-[#888]">Enterprise grade technology services. Choose the right plan for your team's needs.</p>
         </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
           {mainProducts.map((product) => (
-            <div key={product.id} className={`flex flex-col rounded-lg p-6 relative ${product.id === 'pro' ? 'bg-[#111] border border-[#F27D26] shadow-[0_0_15px_rgba(242,125,38,0.1)]' : 'bg-[#111] border border-[#222]'}`}>
+            <div key={product.id} className={`flex flex-col rounded-3xl p-8 relative ${product.id === 'pro' ? 'bg-[#12141A] border border-[#F27D26]/30 shadow-[0_0_30px_-5px_rgba(242,125,38,0.1)] transform md:-translate-y-4' : 'bg-[#12141A] border border-[#22252D]'}`}>
               {product.id === 'pro' && (
-                <div className="absolute top-0 right-0 bg-[#F27D26] text-black text-[10px] uppercase font-bold px-3 py-1 rounded-bl-sm">Popular</div>
+                <>
+                  <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-[#F27D26]/0 via-[#F27D26] to-[#F27D26]/0" />
+                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#F27D26] text-black text-xs font-bold px-4 py-1 rounded-full uppercase tracking-wide">
+                    Popular
+                  </div>
+                </>
               )}
-              <h3 className="text-xl font-bold text-white">{product.name}</h3>
-              <p className="mt-2 text-sm text-[#888] h-10">{product.description.split('.')[0]}.</p>
+              <h3 className="text-2xl font-serif text-white">{product.name}</h3>
+              <p className="mt-4 text-sm text-[#888] h-12 leading-relaxed">{product.description.split('.')[0]}.</p>
               
-              <div className="my-6">
-                <span className="text-4xl font-mono text-white">{formatCurrency(product.price)}</span>
-                <span className="text-[#888] text-[10px] uppercase font-bold ml-2">/{product.billing_type === 'monthly' ? 'mo' : 'flat'}</span>
-                <p className="text-[10px] text-[#555] uppercase mt-2">+ applicable GST</p>
+              <div className="my-8">
+                <span className="text-4xl font-serif text-white tracking-tight">{formatCurrency(product.price)}</span>
+                <span className="text-[#888] text-sm ml-2">/{product.billing_type === 'monthly' ? 'mo' : 'flat'}</span>
+                <p className="text-xs text-[#555] uppercase tracking-wide mt-3">+ applicable GST</p>
               </div>
-
-              <Link to={['starter', 'pro'].includes(product.id) ? `/checkout/${product.id}` : `/quote?product=${product.id}`} className="mt-auto block mb-8">
-                <Button variant={product.id === 'pro' ? 'default' : 'outline'} className="w-full">
+              
+              <Link to={['starter', 'pro'].includes(product.id) ? `/checkout/${product.id}` : `/quote?product=${product.id}`} className="mt-auto block mb-10">
+                <Button variant={product.id === 'pro' ? 'default' : 'outline'} className="w-full" size="lg">
                   {['starter', 'pro'].includes(product.id) ? 'Choose Plan' : 'Request Quote'}
                 </Button>
               </Link>
-
-              <div className="space-y-4 border-t border-[#222] pt-6">
-                <h4 className="text-[10px] font-bold text-white uppercase tracking-widest">Features included</h4>
-                <ul className="space-y-3">
+              
+              <div className="space-y-4 border-t border-[#22252D] pt-8">
+                <h4 className="text-xs font-semibold text-white uppercase tracking-widest">Features included</h4>
+                <ul className="space-y-4">
                   {product.features.map((feature, i) => (
                     <li key={i} className="flex items-start">
-                      <Check className="h-4 w-4 text-[#F27D26] flex-shrink-0 mr-3 mt-0.5" />
-                      <span className="text-sm text-[#e5e5e5]">{feature}</span>
+                      <CheckCircle2 className="h-5 w-5 text-[#F27D26] flex-shrink-0 mr-3" />
+                      <span className="text-sm text-[#e0e0e0] leading-relaxed">{feature}</span>
                     </li>
                   ))}
                 </ul>
@@ -90,23 +106,26 @@ export default function Pricing() {
         </div>
 
         {addons.length > 0 && (
-          <div className="mt-24 max-w-4xl mx-auto">
-            <h2 className="font-serif text-2xl tracking-tight text-white mb-8 text-center border-b border-[#222] pb-4">Optional Add-ons</h2>
+          <div className="mt-32 max-w-5xl mx-auto">
+            <div className="text-center mb-12">
+              <h2 className="font-serif text-3xl tracking-tight text-white mb-4">Optional Add-ons</h2>
+              <p className="text-[#888]">Extend your capabilities with these powerful upgrades.</p>
+            </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {addons.map((addon) => (
-                <div key={addon.id} className="bg-[#0a0a0a] rounded-lg border border-[#222] p-6 flex flex-col justify-between">
+                <div key={addon.id} className="bg-[#12141A] rounded-2xl border border-[#22252D] p-8 flex flex-col justify-between hover:border-white/10 transition-colors">
                   <div>
-                    <h3 className="text-lg font-bold text-white">{addon.name}</h3>
-                    <p className="text-sm text-[#888] mt-2">{addon.description}</p>
+                    <h3 className="text-xl font-serif text-white">{addon.name}</h3>
+                    <p className="text-sm text-[#888] mt-3 leading-relaxed">{addon.description}</p>
                   </div>
-                  <div className="mt-6 flex items-center justify-between border-t border-[#222] pt-4">
-                    <div className="flex items-baseline">
-                      <span className="text-2xl font-mono text-white">{formatCurrency(addon.price)}</span>
-                      <span className="text-[10px] uppercase font-bold text-[#888] ml-2">/{addon.billing_type === 'per-session' ? 'session' : 'flat'}</span>
+                  <div className="mt-8 flex items-center justify-between border-t border-[#22252D] pt-6">
+                    <div className="flex items-baseline gap-2">
+                      <span className="text-3xl font-serif text-white tracking-tight">{formatCurrency(addon.price)}</span>
+                      <span className="text-sm text-[#888]">/{addon.billing_type === 'per-session' ? 'session' : 'flat'}</span>
                     </div>
-                    <Link to={`/contact?product=${addon.id}`}>
-                      <Button variant="outline" size="sm">Add on</Button>
-                    </Link>
+                    <Button variant="outline" asChild>
+                      <Link to={`/contact?product=${addon.id}`}>Add on</Link>
+                    </Button>
                   </div>
                 </div>
               ))}
