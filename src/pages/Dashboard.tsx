@@ -141,15 +141,57 @@ export default function Dashboard() {
   return (
     <div className="flex flex-col md:flex-row min-h-[calc(100vh-80px)] bg-[#0A0B0E]">
       {/* Mobile Header */}
-      <div className="md:hidden flex items-center justify-between p-4 bg-[#12141A] border-b border-[#22252D]">
+      <div className="md:hidden flex items-center justify-between p-4 bg-[#12141A] border-b border-[#22252D] sticky top-20 z-30">
         <span className="font-serif text-white tracking-tight text-lg">Client Portal</span>
-        <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="text-[#888] hover:text-white p-2 rounded-lg bg-[#22252D]/50">
-          {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+        <button onClick={() => setMobileMenuOpen(true)} className="text-[#888] hover:text-white p-2 rounded-lg bg-[#22252D]/50">
+          <Menu className="w-5 h-5" />
         </button>
       </div>
 
-      {/* Sidebar */}
-      <aside className={`w-full md:w-72 bg-[#12141A] border-r border-[#22252D] flex-shrink-0 transition-all ${mobileMenuOpen ? 'block' : 'hidden md:block'}`}>
+      {/* Mobile Sidebar Overlay */}
+      {mobileMenuOpen && (
+        <div className="md:hidden fixed inset-0 z-50 bg-[#0A0B0E] flex flex-col">
+          <div className="flex items-center justify-between p-4 bg-[#12141A] border-b border-[#22252D]">
+            <span className="font-serif text-white tracking-tight text-lg">Menu</span>
+            <button onClick={() => setMobileMenuOpen(false)} className="text-[#888] hover:text-white p-2 rounded-lg bg-[#22252D]/50">
+              <X className="w-5 h-5" />
+            </button>
+          </div>
+          <div className="flex-1 overflow-y-auto p-4">
+            <nav className="space-y-2">
+              <Link to="/dashboard" className={navClass("/dashboard")}>
+                <LayoutDashboard className="mr-3 h-5 w-5" /> Dashboard
+              </Link>
+              <Link to="/dashboard/products" className={navClass("/dashboard/products")}>
+                <Package className="mr-3 h-5 w-5" /> Subscriptions
+              </Link>
+              <Link to="/dashboard/projects" className={navClass("/dashboard/projects")}>
+                <FolderGit2 className="mr-3 h-5 w-5" /> Projects
+              </Link>
+              <Link to="/dashboard/billing" className={navClass("/dashboard/billing")}>
+                <CreditCard className="mr-3 h-5 w-5" /> Billing
+              </Link>
+              <Link to="/dashboard/documents" className={navClass("/dashboard/documents")}>
+                <FileText className="mr-3 h-5 w-5" /> Documents
+              </Link>
+              <Link to="/dashboard/support" className={navClass("/dashboard/support")}>
+                <LifeBuoy className="mr-3 h-5 w-5" /> Support
+              </Link>
+              <div className="pt-6 mt-6 border-t border-[#22252D]">
+                <Link to="/dashboard/settings" className={navClass("/dashboard/settings")}>
+                  <Settings className="mr-3 h-5 w-5" /> Settings
+                </Link>
+                <button onClick={handleLogout} className="flex w-full items-center px-4 py-3 text-sm font-semibold rounded-xl text-red-400 hover:bg-red-500/10 hover:text-red-300 transition-colors mt-2">
+                  <LogOut className="mr-3 h-5 w-5" /> Logout
+                </button>
+              </div>
+            </nav>
+          </div>
+        </div>
+      )}
+
+      {/* Desktop Sidebar */}
+      <aside className="hidden md:block w-72 bg-[#12141A] border-r border-[#22252D] flex-shrink-0">
         <nav className="p-6 space-y-2">
           <div className="mb-8 hidden md:block">
             <p className="text-xs font-bold uppercase tracking-widest text-[#555] mb-4 px-4">Menu</p>

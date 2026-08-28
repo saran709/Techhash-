@@ -76,7 +76,7 @@ export default function Pricing() {
                 </>
               )}
               <h3 className="text-2xl font-serif text-white">{product.name}</h3>
-              <p className="mt-4 text-sm text-[#888] h-12 leading-relaxed">{product.description.split('.')[0]}.</p>
+              <p className="mt-4 text-sm text-[#888] flex-1 leading-relaxed">{product.description.split('.')[0]}.</p>
               
               <div className="my-8">
                 <span className="text-4xl font-serif text-white tracking-tight">{formatCurrency(product.price)}</span>
@@ -84,13 +84,7 @@ export default function Pricing() {
                 <p className="text-xs text-[#555] uppercase tracking-wide mt-3">+ applicable GST</p>
               </div>
               
-              <Link to={['starter', 'pro'].includes(product.id) ? `/checkout/${product.id}` : `/quote?product=${product.id}`} className="mt-auto block mb-10">
-                <Button variant={product.id === 'pro' ? 'default' : 'outline'} className="w-full" size="lg">
-                  {['starter', 'pro'].includes(product.id) ? 'Choose Plan' : 'Request Quote'}
-                </Button>
-              </Link>
-              
-              <div className="space-y-4 border-t border-[#22252D] pt-8">
+              <div className="space-y-4 border-t border-[#22252D] pt-8 mb-8">
                 <h4 className="text-xs font-semibold text-white uppercase tracking-widest">Features included</h4>
                 <ul className="space-y-4">
                   {product.features.map((feature, i) => (
@@ -100,6 +94,14 @@ export default function Pricing() {
                     </li>
                   ))}
                 </ul>
+              </div>
+              
+              <div className="mt-auto">
+                <Link to={['starter', 'pro'].includes(product.id) ? `/checkout/${product.id}` : `/quote?product=${product.id}`} className="block">
+                  <Button variant={product.id === 'pro' ? 'default' : 'outline'} className="w-full" size="lg">
+                    {['starter', 'pro'].includes(product.id) ? 'Choose Plan' : 'Request Quote'}
+                  </Button>
+                </Link>
               </div>
             </div>
           ))}

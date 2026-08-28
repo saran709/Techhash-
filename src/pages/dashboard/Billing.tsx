@@ -47,25 +47,25 @@ export default function DashboardBilling() {
               <table className="w-full text-left text-sm text-[#888]">
                 <thead className="text-xs uppercase font-semibold tracking-widest text-[#555] border-b border-[#22252D]">
                   <tr>
-                    <th className="px-4 py-3 font-normal">Invoice #</th>
-                    <th className="px-4 py-3 font-normal">Date</th>
-                    <th className="px-4 py-3 font-normal">Amount</th>
-                    <th className="px-4 py-3 font-normal">Status</th>
-                    <th className="px-4 py-3 font-normal text-right">Action</th>
+                    <th className="px-4 py-3 font-normal whitespace-nowrap">Invoice #</th>
+                    <th className="px-4 py-3 font-normal whitespace-nowrap">Date</th>
+                    <th className="px-4 py-3 font-normal whitespace-nowrap">Amount</th>
+                    <th className="px-4 py-3 font-normal whitespace-nowrap">Status</th>
+                    <th className="px-4 py-3 font-normal text-right whitespace-nowrap">Action</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#22252D]">
                   {invoices.map(invoice => (
                     <tr key={invoice.id} className="hover:bg-[#22252D]/30 transition-colors">
-                      <td className="px-4 py-4 font-mono text-white">{invoice.invoice_number}</td>
-                      <td className="px-4 py-4">{invoice.issued_at ? formatDate(invoice.issued_at.toDate()) : 'N/A'}</td>
-                      <td className="px-4 py-4 font-mono text-white">{formatCurrency(invoice.total_amount)}</td>
-                      <td className="px-4 py-4">
+                      <td className="px-4 py-4 font-mono text-white whitespace-nowrap">{invoice.invoice_number}</td>
+                      <td className="px-4 py-4 whitespace-nowrap">{invoice.issued_at ? formatDate(invoice.issued_at.toDate()) : 'N/A'}</td>
+                      <td className="px-4 py-4 font-mono text-white whitespace-nowrap">{formatCurrency(invoice.total_amount)}</td>
+                      <td className="px-4 py-4 whitespace-nowrap">
                         <span className="inline-flex items-center px-2 py-0.5 rounded-xl text-xs font-bold uppercase tracking-widest bg-[#0A0B0E] border border-green-900/50 text-green-500">
                           Paid
                         </span>
                       </td>
-                      <td className="px-4 py-4 text-right">
+                      <td className="px-4 py-4 text-right whitespace-nowrap">
                         <button onClick={() => alert("Downloading invoice PDF (coming soon)...")} className="text-[#F27D26] hover:text-[#e06c1c] transition-colors flex items-center justify-end w-full gap-2">
                            <Download className="w-3 h-3" />
                            <span className="text-xs font-bold uppercase tracking-widest">Download</span>

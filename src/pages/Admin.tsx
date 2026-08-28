@@ -3,18 +3,20 @@ import { auth, db } from "@/lib/firebase";
 import { collection, getDocs, query, orderBy, limit, addDoc, serverTimestamp, updateDoc, doc, deleteDoc } from "firebase/firestore";
 import { useNavigate } from "react-router";
 import { formatDate, formatCurrency } from "@/lib/utils";
-import { LayoutDashboard, Users, CreditCard, MessageSquare, PenTool } from "lucide-react";
+import { LayoutDashboard, Users, CreditCard, MessageSquare, PenTool, Package, Shield, Activity } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export default function Admin() {
   const navigate = useNavigate();
   const [isAdmin, setIsAdmin] = useState(false);
   const [loading, setLoading] = useState(true);
-  const [activeTab, setActiveTab] = useState('leads');
-  
+  const [activeTab, setActiveTab] = useState('leads');  
   const [leads, setLeads] = useState<any[]>([]);
   const [orders, setOrders] = useState<any[]>([]);
   const [blogPosts, setBlogPosts] = useState<any[]>([]);
+  const [users, setUsers] = useState<any[]>([]);
+  const [products, setProducts] = useState<any[]>([]);
+  const [auditLogs, setAuditLogs] = useState<any[]>([]);
   
   // Blog form state
   const [showBlogForm, setShowBlogForm] = useState(false);
@@ -26,13 +28,33 @@ export default function Admin() {
       const leadsSnap = await getDocs(leadsQ);
       setLeads(leadsSnap.docs.map(doc => ({ id: doc.id, ...doc.data() })));
       
-      const ordersQ = query(collection(db, "orders"), orderBy("start_date", "desc"), limit(50));
+      const ordersQ = query(collection(db, "orders"), orderBy("created_at", "desc"), limit(50));
       const ordersSnap = await getDocs(ordersQ);
       setOrders(ordersSnap.docs.map(doc => ({ id: doc.id, ...doc.data() })));
       
       const blogsQ = query(collection(db, "blog_posts"), orderBy("created_at", "desc"));
       const blogsSnap = await getDocs(blogsQ);
       setBlogPosts(blogsSnap.docs.map(doc => ({ id: doc.id, ...doc.data() })));
+      
+      const productsQ = query(collection(db, "products"), orderBy("sort_order", "asc"));
+      const productsSnap = await getDocs(productsQ);
+      setProducts(productsSnap.docs.map(doc => ({ id: doc.id, ...doc.data() })));
+
+      try {
+        const usersQ = query(collection(db, "users"), limit(50));
+        const usersSnap = await getDocs(usersQ);
+        setUsers(usersSnap.docs.map(doc => ({ id: doc.id, ...doc.data() })));
+      } catch (err) {
+        console.warn("User fetch restricted", err);
+      }
+
+      try {
+        const auditQ = query(collection(db, "audit_logs"), orderBy("created_at", "desc"), limit(50));
+        const auditSnap = await getDocs(auditQ);
+        setAuditLogs(auditSnap.docs.map(doc => ({ id: doc.id, ...doc.data() })));
+      } catch (err) {
+        console.warn("Audit fetch restricted", err);
+      }
       
       setIsAdmin(true);
     } catch (error) {
@@ -54,6 +76,21 @@ export default function Admin() {
     checkAccess();
   }, [navigate]);
 
+  const logAdminAction = async (action: string, details: string) => {
+    if (!auth.currentUser) return;
+    try {
+      await addDoc(collection(db, "audit_logs"), {
+        action,
+        details,
+        user_id: auth.currentUser.uid,
+        user_email: auth.currentUser.email,
+        created_at: serverTimestamp()
+      });
+    } catch (e) {
+      console.warn("Failed to log audit action", e);
+    }
+  };
+
   const handleBlogSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!blogForm.title || !blogForm.content) return;
@@ -66,6 +103,7 @@ export default function Admin() {
       });
       setShowBlogForm(false);
       setBlogForm({ title: '', category: '', content: '', published: true });
+      await logAdminAction("CREATE_BLOG", `Created blog post: ${blogForm.title}`);
       fetchAdminData();
     } catch (error) {
       console.error("Error adding blog post", error);
@@ -76,6 +114,7 @@ export default function Admin() {
   const handleTogglePublish = async (id: string, currentStatus: boolean) => {
     try {
       await updateDoc(doc(db, "blog_posts", id), { published: !currentStatus });
+      await logAdminAction("UPDATE_BLOG", `${!currentStatus ? 'Published' : 'Unpublished'} blog post ID: ${id}`);
       fetchAdminData();
     } catch (error) {
       console.error("Error updating post", error);
@@ -86,6 +125,7 @@ export default function Admin() {
     if (!confirm("Are you sure you want to delete this post?")) return;
     try {
       await deleteDoc(doc(db, "blog_posts", id));
+      await logAdminAction("DELETE_BLOG", `Deleted blog post ID: ${id}`);
       fetchAdminData();
     } catch (error) {
       console.error("Error deleting post", error);
@@ -121,6 +161,24 @@ export default function Admin() {
           >
             <PenTool className="mr-3 h-4 w-4" /> CMS / Blog
           </button>
+          <button 
+            onClick={() => setActiveTab('users')}
+            className={`w-full flex items-center px-3 py-2 text-xs font-bold uppercase tracking-widest rounded-xl transition-colors ${activeTab === 'users' ? 'bg-[#12141A] border border-[#22252D] text-[#F27D26]' : 'text-[#888] hover:bg-[#12141A] hover:text-white'}`}
+          >
+            <Users className="mr-3 h-4 w-4" /> Users
+          </button>
+          <button 
+            onClick={() => setActiveTab('products')}
+            className={`w-full flex items-center px-3 py-2 text-xs font-bold uppercase tracking-widest rounded-xl transition-colors ${activeTab === 'products' ? 'bg-[#12141A] border border-[#22252D] text-[#F27D26]' : 'text-[#888] hover:bg-[#12141A] hover:text-white'}`}
+          >
+            <Package className="mr-3 h-4 w-4" /> Products
+          </button>
+          <button 
+            onClick={() => setActiveTab('audit_logs')}
+            className={`w-full flex items-center px-3 py-2 text-xs font-bold uppercase tracking-widest rounded-xl transition-colors ${activeTab === 'audit_logs' ? 'bg-[#12141A] border border-[#22252D] text-[#F27D26]' : 'text-[#888] hover:bg-[#12141A] hover:text-white'}`}
+          >
+            <Activity className="mr-3 h-4 w-4" /> Audit Log
+          </button>
         </nav>
       </aside>
 
@@ -128,7 +186,7 @@ export default function Admin() {
       <main className="flex-1 overflow-y-auto p-8">
         <div className="flex justify-between items-center mb-6">
           <h2 className="font-serif text-2xl tracking-tight text-white">
-            {activeTab === 'leads' ? 'Incoming Leads' : activeTab === 'orders' ? 'All Orders' : 'Content Management'}
+            {activeTab === 'leads' ? 'Incoming Leads' : activeTab === 'orders' ? 'All Orders' : activeTab === 'cms' ? 'Content Management' : activeTab === 'users' ? 'Client Accounts' : activeTab === 'products' ? 'Products' : 'Audit Logs'}
           </h2>
           {activeTab === 'cms' && (
             <Button onClick={() => setShowBlogForm(!showBlogForm)} variant={showBlogForm ? "outline" : "default"} size="sm">
@@ -168,22 +226,22 @@ export default function Admin() {
               <table className="w-full text-left text-sm text-[#888]">
                 <thead className="text-xs uppercase font-semibold tracking-widest text-[#555] border-b border-[#22252D]">
                   <tr>
-                    <th className="px-6 py-4 font-normal">Name</th>
-                    <th className="px-6 py-4 font-normal">Company / Email</th>
-                    <th className="px-6 py-4 font-normal">Interest</th>
-                    <th className="px-6 py-4 font-normal">Date</th>
+                    <th className="px-6 py-4 font-normal whitespace-nowrap">Name</th>
+                    <th className="px-6 py-4 font-normal whitespace-nowrap">Company / Email</th>
+                    <th className="px-6 py-4 font-normal whitespace-nowrap">Interest</th>
+                    <th className="px-6 py-4 font-normal whitespace-nowrap">Date</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#22252D]">
                   {leads.map(lead => (
                     <tr key={lead.id} className="hover:bg-[#22252D]/30 transition-colors">
-                      <td className="px-6 py-4 font-bold text-white">{lead.name}</td>
-                      <td className="px-6 py-4">
+                      <td className="px-6 py-4 font-bold text-white whitespace-nowrap">{lead.name}</td>
+                      <td className="px-6 py-4 whitespace-nowrap">
                         <div className="text-white">{lead.company || '-'}</div>
                         <div className="text-xs text-[#555]">{lead.email}</div>
                       </td>
-                      <td className="px-6 py-4 text-[#F27D26]">{lead.product_interest}</td>
-                      <td className="px-6 py-4">{lead.created_at ? formatDate(lead.created_at.toDate()) : 'N/A'}</td>
+                      <td className="px-6 py-4 text-[#F27D26] whitespace-nowrap">{lead.product_interest}</td>
+                      <td className="px-6 py-4 whitespace-nowrap">{lead.created_at ? formatDate(lead.created_at.toDate()) : 'N/A'}</td>
                     </tr>
                   ))}
                   {leads.length === 0 && (
@@ -199,25 +257,25 @@ export default function Admin() {
               <table className="w-full text-left text-sm text-[#888]">
                 <thead className="text-xs uppercase font-semibold tracking-widest text-[#555] border-b border-[#22252D]">
                   <tr>
-                    <th className="px-6 py-4 font-normal">Order ID</th>
-                    <th className="px-6 py-4 font-normal">Product</th>
-                    <th className="px-6 py-4 font-normal">Amount</th>
-                    <th className="px-6 py-4 font-normal">Status</th>
-                    <th className="px-6 py-4 font-normal">Date</th>
+                    <th className="px-6 py-4 font-normal whitespace-nowrap">Order ID</th>
+                    <th className="px-6 py-4 font-normal whitespace-nowrap">Product</th>
+                    <th className="px-6 py-4 font-normal whitespace-nowrap">Amount</th>
+                    <th className="px-6 py-4 font-normal whitespace-nowrap">Status</th>
+                    <th className="px-6 py-4 font-normal whitespace-nowrap">Date</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#22252D]">
                   {orders.map(order => (
                     <tr key={order.id} className="hover:bg-[#22252D]/30 transition-colors">
-                      <td className="px-6 py-4 font-mono text-xs">{order.id.slice(0, 12)}</td>
-                      <td className="px-6 py-4 font-bold text-white">{order.product_id}</td>
-                      <td className="px-6 py-4 font-mono text-white">{formatCurrency(order.amount)}</td>
-                      <td className="px-6 py-4">
+                      <td className="px-6 py-4 font-mono text-xs whitespace-nowrap">{order.id.slice(0, 12)}</td>
+                      <td className="px-6 py-4 font-bold text-white whitespace-nowrap">{order.product_id}</td>
+                      <td className="px-6 py-4 font-mono text-white whitespace-nowrap">{formatCurrency(order.amount)}</td>
+                      <td className="px-6 py-4 whitespace-nowrap">
                         <span className="inline-flex items-center px-2 py-0.5 rounded-xl text-xs font-bold uppercase tracking-widest bg-[#0A0B0E] border border-[#F27D26]/50 text-[#F27D26]">
                           {order.status}
                         </span>
                       </td>
-                      <td className="px-6 py-4">{order.start_date ? formatDate(order.start_date.toDate()) : 'N/A'}</td>
+                      <td className="px-6 py-4 whitespace-nowrap">{order.start_date ? formatDate(order.start_date.toDate()) : 'N/A'}</td>
                     </tr>
                   ))}
                   {orders.length === 0 && (
@@ -233,25 +291,25 @@ export default function Admin() {
               <table className="w-full text-left text-sm text-[#888]">
                 <thead className="text-xs uppercase font-semibold tracking-widest text-[#555] border-b border-[#22252D]">
                   <tr>
-                    <th className="px-6 py-4 font-normal">Title</th>
-                    <th className="px-6 py-4 font-normal">Category</th>
-                    <th className="px-6 py-4 font-normal">Status</th>
-                    <th className="px-6 py-4 font-normal">Date</th>
-                    <th className="px-6 py-4 font-normal">Actions</th>
+                    <th className="px-6 py-4 font-normal whitespace-nowrap">Title</th>
+                    <th className="px-6 py-4 font-normal whitespace-nowrap">Category</th>
+                    <th className="px-6 py-4 font-normal whitespace-nowrap">Status</th>
+                    <th className="px-6 py-4 font-normal whitespace-nowrap">Date</th>
+                    <th className="px-6 py-4 font-normal whitespace-nowrap">Actions</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#22252D]">
                   {blogPosts.map(post => (
                     <tr key={post.id} className="hover:bg-[#22252D]/30 transition-colors">
                       <td className="px-6 py-4 font-bold text-white max-w-[200px] truncate">{post.title}</td>
-                      <td className="px-6 py-4 text-white">{post.category}</td>
-                      <td className="px-6 py-4">
+                      <td className="px-6 py-4 text-white whitespace-nowrap">{post.category}</td>
+                      <td className="px-6 py-4 whitespace-nowrap">
                         <span className={`inline-flex items-center px-2 py-0.5 rounded-xl text-xs font-bold uppercase tracking-widest bg-[#0A0B0E] border ${post.published ? 'border-[#F27D26]/50 text-[#F27D26]' : 'border-[#555] text-[#888]'}`}>
                           {post.published ? 'Published' : 'Draft'}
                         </span>
                       </td>
-                      <td className="px-6 py-4">{post.created_at ? formatDate(post.created_at.toDate()) : 'N/A'}</td>
-                      <td className="px-6 py-4 flex gap-3">
+                      <td className="px-6 py-4 whitespace-nowrap">{post.created_at ? formatDate(post.created_at.toDate()) : 'N/A'}</td>
+                      <td className="px-6 py-4 flex gap-3 whitespace-nowrap">
                         <button onClick={() => handleTogglePublish(post.id, post.published)} className="text-xs font-bold uppercase tracking-widest text-[#888] hover:text-white">
                           {post.published ? 'Unpublish' : 'Publish'}
                         </button>
@@ -263,6 +321,97 @@ export default function Admin() {
                   ))}
                   {blogPosts.length === 0 && (
                     <tr><td colSpan={5} className="px-6 py-8 text-center">No blog posts found.</td></tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
+          )}
+          
+          {activeTab === 'users' && (
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-sm text-[#888]">
+                <thead className="text-xs uppercase font-semibold tracking-widest text-[#555] border-b border-[#22252D]">
+                  <tr>
+                    <th className="px-6 py-4 font-normal whitespace-nowrap">Name</th>
+                    <th className="px-6 py-4 font-normal whitespace-nowrap">Email</th>
+                    <th className="px-6 py-4 font-normal whitespace-nowrap">Role</th>
+                    <th className="px-6 py-4 font-normal whitespace-nowrap">Company</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#22252D]">
+                  {users.map(user => (
+                    <tr key={user.id} className="hover:bg-[#22252D]/30 transition-colors">
+                      <td className="px-6 py-4 font-bold text-white whitespace-nowrap">{user.name || '-'}</td>
+                      <td className="px-6 py-4 text-white whitespace-nowrap">{user.email || '-'}</td>
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <span className={`inline-flex items-center px-2 py-0.5 rounded-xl text-xs font-bold uppercase tracking-widest bg-[#0A0B0E] border ${user.role === 'System Administrator' ? 'border-red-500/50 text-red-500' : 'border-[#555] text-[#888]'}`}>
+                          {user.role || 'Client'}
+                        </span>
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap">{user.company || '-'}</td>
+                    </tr>
+                  ))}
+                  {users.length === 0 && (
+                    <tr><td colSpan={4} className="px-6 py-8 text-center">No users found.</td></tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
+          )}
+
+          {activeTab === 'products' && (
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-sm text-[#888]">
+                <thead className="text-xs uppercase font-semibold tracking-widest text-[#555] border-b border-[#22252D]">
+                  <tr>
+                    <th className="px-6 py-4 font-normal whitespace-nowrap">ID / Name</th>
+                    <th className="px-6 py-4 font-normal whitespace-nowrap">Price</th>
+                    <th className="px-6 py-4 font-normal whitespace-nowrap">Type</th>
+                    <th className="px-6 py-4 font-normal whitespace-nowrap">Category</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#22252D]">
+                  {products.map(product => (
+                    <tr key={product.id} className="hover:bg-[#22252D]/30 transition-colors">
+                      <td className="px-6 py-4 whitespace-nowrap">
+                        <div className="font-bold text-white">{product.name}</div>
+                        <div className="text-xs text-[#555]">{product.id}</div>
+                      </td>
+                      <td className="px-6 py-4 font-mono text-white whitespace-nowrap">{formatCurrency(product.price)}</td>
+                      <td className="px-6 py-4 text-white whitespace-nowrap capitalize">{product.billing_type}</td>
+                      <td className="px-6 py-4 whitespace-nowrap">{product.category}</td>
+                    </tr>
+                  ))}
+                  {products.length === 0 && (
+                    <tr><td colSpan={4} className="px-6 py-8 text-center">No products found.</td></tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
+          )}
+
+          {activeTab === 'audit_logs' && (
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-sm text-[#888]">
+                <thead className="text-xs uppercase font-semibold tracking-widest text-[#555] border-b border-[#22252D]">
+                  <tr>
+                    <th className="px-6 py-4 font-normal whitespace-nowrap">Action</th>
+                    <th className="px-6 py-4 font-normal whitespace-nowrap">User</th>
+                    <th className="px-6 py-4 font-normal whitespace-nowrap">Details</th>
+                    <th className="px-6 py-4 font-normal whitespace-nowrap">Date</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#22252D]">
+                  {auditLogs.map(log => (
+                    <tr key={log.id} className="hover:bg-[#22252D]/30 transition-colors">
+                      <td className="px-6 py-4 font-bold text-white whitespace-nowrap">{log.action}</td>
+                      <td className="px-6 py-4 text-white whitespace-nowrap">{log.user_email || log.user_id}</td>
+                      <td className="px-6 py-4 whitespace-nowrap">{log.details}</td>
+                      <td className="px-6 py-4 whitespace-nowrap">{log.created_at ? formatDate(log.created_at.toDate()) : 'N/A'}</td>
+                    </tr>
+                  ))}
+                  {auditLogs.length === 0 && (
+                    <tr><td colSpan={4} className="px-6 py-8 text-center">No audit logs found.</td></tr>
                   )}
                 </tbody>
               </table>

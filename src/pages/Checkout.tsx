@@ -172,7 +172,7 @@ export default function Checkout() {
                   type="checkbox" 
                   checked={isBusiness}
                   onChange={(e) => setIsBusiness(e.target.checked)}
-                  className="h-4 w-4 text-[#F27D26] focus:ring-[#F27D26] border-[#333] bg-[#0A0B0E] rounded-xl" 
+                  className="h-4 w-4 text-[#F27D26] focus:ring-[#F27D26] border-[#22252D] bg-[#0A0B0E] rounded" 
                 />
                 <label htmlFor="business-buyer" className="ml-3 block text-xs font-bold uppercase tracking-widest text-[#888]">
                   Registered business (GSTIN)

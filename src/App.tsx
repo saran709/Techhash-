@@ -71,7 +71,7 @@ export default function App() {
             </div>
             <div className="flex flex-col">
               <span className="font-serif text-2xl tracking-tight text-white leading-none">TrustHash <span className="text-[#F27D26]">Solutions</span></span>
-              <span className="text-[10px] uppercase tracking-[0.3em] text-[#888] font-medium hidden sm:block mt-1">Learn • Build • Transform</span>
+              <span className="text-xs uppercase tracking-widest text-[#888] font-semibold hidden sm:block mt-1">Learn • Build • Transform</span>
             </div>
           </Link>
           
@@ -92,7 +92,7 @@ export default function App() {
               <div className="flex items-center gap-3">
                 <div className="text-right hidden md:block">
                   <p className="text-sm font-bold text-white">{user.displayName || "Client Portal"}</p>
-                  <Link to="/dashboard" className="text-[10px] text-[#F27D26] hover:text-white transition-colors uppercase tracking-widest font-bold">Open Dashboard</Link>
+                  <Link to="/dashboard" className="text-xs text-[#F27D26] hover:text-white transition-colors uppercase tracking-widest font-bold">Open Dashboard</Link>
                 </div>
                 <Link to="/dashboard" className="w-10 h-10 rounded-full bg-[#12141A] border border-[#22252D] hover:border-[#F27D26]/50 transition-colors flex items-center justify-center text-white text-xs overflow-hidden cursor-pointer">
                    {user.photoURL ? <img src={user.photoURL} alt="User" /> : <span className="font-serif">TH</span>}
@@ -155,10 +155,10 @@ export default function App() {
 
       <footer className="border-t border-[#22252D] bg-[#0A0B0E] py-8 px-4 sm:px-10 mt-auto">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
-          <div className="text-[10px] uppercase tracking-[0.2em] text-[#888] font-bold">
+          <div className="text-xs uppercase tracking-[0.2em] text-[#888] font-bold">
             TrustHash Solutions © {new Date().getFullYear()}
           </div>
-          <div className="flex gap-6 text-[10px] uppercase tracking-[0.2em] text-[#555] font-bold">
+          <div className="flex gap-6 text-xs uppercase tracking-[0.2em] text-[#555] font-bold">
             <span>Global Compliance: GSTIN Enabled</span>
             <span>Security: SSL 256-BIT</span>
           </div>
