@@ -1,76 +1,113 @@
 import { collection, getDocs, doc, setDoc } from "firebase/firestore";
 import { db } from "./firebase";
 
-const initialProducts = [
+export const initialProducts = [
   {
-    id: "starter",
-    name: "DAppLaunchr Starter",
-    tier: "starter",
-    price: 19200,
+    id: "blockchain-consultancy",
+    name: "Blockchain Consultancy",
+    tier: "service",
+    price: 35000,
     currency: "INR",
-    billing_type: "monthly",
-    description: "Template-based subscription with pre-built templates, pre-audited smart contracts and one-click deployment. No custom development.",
-    features: ["Pre-built templates", "Pre-audited smart contracts", "One-click deployment", "Community support"],
+    billing_type: "per-session",
+    description: "Expert guidance to help your business adopt, integrate and scale with blockchain technology.",
+    features: [
+      "Technology Selection",
+      "Architecture Design",
+      "Tokenomics",
+      "Cost Estimation",
+      "Roadmap Planning"
+    ],
     is_active: true,
     sort_order: 1
   },
   {
-    id: "pro",
-    name: "DAppLaunchr Pro",
-    tier: "pro",
-    price: 48200,
+    id: "dao-governance",
+    name: "DAO Governance & Token Staking Portal",
+    tier: "product",
+    price: 250000,
     currency: "INR",
     billing_type: "one-time",
-    description: "Custom smart-contract building plus access to an NFT/DeFi module library.",
-    features: ["Custom smart-contracts", "NFT module library", "DeFi module library", "Priority support"],
+    description: "A complete DAO governance and token staking portal to build trust, drive participation and grow your decentralized ecosystem.",
+    features: [
+      "Community Governance",
+      "Voting Portal",
+      "Token Staking",
+      "Reward Management",
+      "Wallet Integration"
+    ],
     is_active: true,
     sort_order: 2
   },
   {
-    id: "dev-service",
-    name: "DApp Development Service",
-    tier: "service",
-    price: 724000,
+    id: "dapp-launcher-starter",
+    name: "DApp Launcher Starter",
+    tier: "product",
+    price: 2500,
     currency: "INR",
-    billing_type: "one-time",
-    description: "Full managed build: multi-chain support, UI/UX design, QA testing — end-to-end delivery.",
-    features: ["Multi-chain support", "Custom UI/UX design", "Dedicated QA testing", "End-to-end delivery"],
+    billing_type: "monthly",
+    description: "Launch your own DApp quickly and easily. No coding. No complexity. Everything you need to go live—right from the start.",
+    features: [
+      "No-Code DApp Builder",
+      "Template Deployment",
+      "Basic Smart Contracts",
+      "Management Dashboard",
+      "Ethereum / Base Support"
+    ],
     is_active: true,
     sort_order: 3
   },
   {
-    id: "enterprise",
-    name: "DAppLaunchr Enterprise",
-    tier: "enterprise",
-    price: 2412000,
+    id: "dapp-launcher-pro",
+    name: "DApp Launcher Pro",
+    tier: "product",
+    price: 40000,
     currency: "INR",
-    billing_type: "one-time",
-    description: "White-glove plan: multi-chain custom infrastructure, dedicated account manager, ongoing support.",
-    features: ["Multi-chain custom infrastructure", "Dedicated account manager", "24/7 Priority Support", "SLA guarantees"],
+    billing_type: "annual",
+    description: "Custom-built DApps with powerful features, real-time analytics and expert support to scale your Web3 business.",
+    features: [
+      "Full Custom Smart Contracts",
+      "NFT / DeFi Modules",
+      "Analytics & Insights",
+      "24/7 Expert Support",
+      "Multi-Wallet Integration"
+    ],
     is_active: true,
     sort_order: 4
   },
   {
-    id: "dao-portal",
-    name: "DAO Governance & Token Staking Portal",
-    tier: "addon",
-    price: 28000,
+    id: "dapp-launcher-enterprise",
+    name: "DApp Launcher Enterprise",
+    tier: "enterprise",
+    price: 1200000,
     currency: "INR",
-    billing_type: "one-time",
-    description: "Add-on module: community voting portal plus staking contracts and UI.",
-    features: ["Community voting portal", "Staking smart contracts", "Custom UI integration"],
+    billing_type: "custom",
+    description: "Fully customized DApps with advanced features, multi-chain support and dedicated account management for Web3 leaders.",
+    features: [
+      "Multi-chain support (Ethereum, Solana, Polygon)",
+      "Advanced features & team training",
+      "Dedicated account manager",
+      "End-to-end security & compliance",
+      "Ongoing maintenance & support"
+    ],
     is_active: true,
     sort_order: 5
   },
   {
-    id: "consulting",
-    name: "Blockchain Consulting",
-    tier: "addon",
-    price: 35000,
+    id: "dapp-development",
+    name: "DApp Development Service",
+    tier: "service",
+    price: 750000,
     currency: "INR",
-    billing_type: "per-session",
-    description: "Advisory engagement: architecture guidance, project scoping, technical decision support.",
-    features: ["Architecture guidance", "Project scoping", "Technical decision support"],
+    billing_type: "custom",
+    description: "From idea to deployment, we deliver end-to-end DApp solutions tailored to your business needs with cutting-edge technology.",
+    features: [
+      "Custom DApp Development",
+      "Smart Contract Development",
+      "Web3 Integration",
+      "Multi-Chain Solutions",
+      "UI/UX Design",
+      "Support & Maintenance"
+    ],
     is_active: true,
     sort_order: 6
   }
