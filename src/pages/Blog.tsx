@@ -45,11 +45,11 @@ export default function Blog() {
             {posts.map(post => (
               <Link key={post.id} to={`/blog/${post.id}`} className="group bg-[#12141A] border border-[#22252D] hover:border-[#333] rounded-3xl overflow-hidden transition-all flex flex-col">
                 <div className="p-6 flex-1 flex flex-col">
-                  <div className="flex justify-between items-center mb-4 text-[10px] uppercase font-bold tracking-widest text-[#F27D26]">
+                  <div className="flex justify-between items-center mb-4 text-[10px] uppercase font-bold tracking-widest text-[#3B82F6]">
                     <span>{post.category || 'General'}</span>
                     <span className="text-[#555]">{post.created_at ? formatDate(post.created_at.toDate()) : ''}</span>
                   </div>
-                  <h3 className="text-xl font-bold text-white mb-3 group-hover:text-[#F27D26] transition-colors">{post.title}</h3>
+                  <h3 className="text-xl font-bold text-white mb-3 group-hover:text-[#3B82F6] transition-colors">{post.title}</h3>
                   <p className="text-[#888] text-sm line-clamp-3 mb-6 flex-1">{post.excerpt || post.content.substring(0, 150) + '...'}</p>
                   <span className="text-[10px] uppercase font-bold tracking-widest text-white flex items-center mt-auto">
                     Read Article <span className="ml-2 group-hover:translate-x-1 transition-transform">→</span>

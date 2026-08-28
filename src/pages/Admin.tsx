@@ -151,37 +151,37 @@ export default function Admin() {
         <nav className="p-4 space-y-1">
           <button 
             onClick={() => setActiveTab('leads')}
-            className={`w-full flex items-center px-3 py-2 text-xs font-bold uppercase tracking-widest rounded-xl transition-colors ${activeTab === 'leads' ? 'bg-[#12141A] border border-[#22252D] text-[#F27D26]' : 'text-[#888] hover:bg-[#12141A] hover:text-white'}`}
+            className={`w-full flex items-center px-3 py-2 text-xs font-bold uppercase tracking-widest rounded-xl transition-colors ${activeTab === 'leads' ? 'bg-[#12141A] border border-[#22252D] text-[#3B82F6]' : 'text-[#888] hover:bg-[#12141A] hover:text-white'}`}
           >
             <MessageSquare className="mr-3 h-4 w-4" /> Leads
           </button>
           <button 
             onClick={() => setActiveTab('orders')}
-            className={`w-full flex items-center px-3 py-2 text-xs font-bold uppercase tracking-widest rounded-xl transition-colors ${activeTab === 'orders' ? 'bg-[#12141A] border border-[#22252D] text-[#F27D26]' : 'text-[#888] hover:bg-[#12141A] hover:text-white'}`}
+            className={`w-full flex items-center px-3 py-2 text-xs font-bold uppercase tracking-widest rounded-xl transition-colors ${activeTab === 'orders' ? 'bg-[#12141A] border border-[#22252D] text-[#3B82F6]' : 'text-[#888] hover:bg-[#12141A] hover:text-white'}`}
           >
             <CreditCard className="mr-3 h-4 w-4" /> Orders
           </button>
           <button 
             onClick={() => setActiveTab('cms')}
-            className={`w-full flex items-center px-3 py-2 text-xs font-bold uppercase tracking-widest rounded-xl transition-colors ${activeTab === 'cms' ? 'bg-[#12141A] border border-[#22252D] text-[#F27D26]' : 'text-[#888] hover:bg-[#12141A] hover:text-white'}`}
+            className={`w-full flex items-center px-3 py-2 text-xs font-bold uppercase tracking-widest rounded-xl transition-colors ${activeTab === 'cms' ? 'bg-[#12141A] border border-[#22252D] text-[#3B82F6]' : 'text-[#888] hover:bg-[#12141A] hover:text-white'}`}
           >
             <PenTool className="mr-3 h-4 w-4" /> CMS / Blog
           </button>
           <button 
             onClick={() => setActiveTab('users')}
-            className={`w-full flex items-center px-3 py-2 text-xs font-bold uppercase tracking-widest rounded-xl transition-colors ${activeTab === 'users' ? 'bg-[#12141A] border border-[#22252D] text-[#F27D26]' : 'text-[#888] hover:bg-[#12141A] hover:text-white'}`}
+            className={`w-full flex items-center px-3 py-2 text-xs font-bold uppercase tracking-widest rounded-xl transition-colors ${activeTab === 'users' ? 'bg-[#12141A] border border-[#22252D] text-[#3B82F6]' : 'text-[#888] hover:bg-[#12141A] hover:text-white'}`}
           >
             <Users className="mr-3 h-4 w-4" /> Users
           </button>
           <button 
             onClick={() => setActiveTab('products')}
-            className={`w-full flex items-center px-3 py-2 text-xs font-bold uppercase tracking-widest rounded-xl transition-colors ${activeTab === 'products' ? 'bg-[#12141A] border border-[#22252D] text-[#F27D26]' : 'text-[#888] hover:bg-[#12141A] hover:text-white'}`}
+            className={`w-full flex items-center px-3 py-2 text-xs font-bold uppercase tracking-widest rounded-xl transition-colors ${activeTab === 'products' ? 'bg-[#12141A] border border-[#22252D] text-[#3B82F6]' : 'text-[#888] hover:bg-[#12141A] hover:text-white'}`}
           >
             <Package className="mr-3 h-4 w-4" /> Products
           </button>
           <button 
             onClick={() => setActiveTab('audit_logs')}
-            className={`w-full flex items-center px-3 py-2 text-xs font-bold uppercase tracking-widest rounded-xl transition-colors ${activeTab === 'audit_logs' ? 'bg-[#12141A] border border-[#22252D] text-[#F27D26]' : 'text-[#888] hover:bg-[#12141A] hover:text-white'}`}
+            className={`w-full flex items-center px-3 py-2 text-xs font-bold uppercase tracking-widest rounded-xl transition-colors ${activeTab === 'audit_logs' ? 'bg-[#12141A] border border-[#22252D] text-[#3B82F6]' : 'text-[#888] hover:bg-[#12141A] hover:text-white'}`}
           >
             <Activity className="mr-3 h-4 w-4" /> Audit Log
           </button>
@@ -209,15 +209,15 @@ export default function Admin() {
             <form onSubmit={handleBlogSubmit} className="space-y-4">
               <div>
                 <label className="block text-xs uppercase tracking-widest font-bold text-[#888] mb-1">Title</label>
-                <input required value={blogForm.title} onChange={e => setBlogForm({...blogForm, title: e.target.value})} className="w-full h-10 px-3 rounded-xl border border-[#22252D] bg-[#0A0B0E] text-white focus:outline-none focus:ring-1 focus:ring-[#F27D26]" />
+                <input required value={blogForm.title} onChange={e => setBlogForm({...blogForm, title: e.target.value})} className="w-full h-10 px-3 rounded-xl border border-[#22252D] bg-[#0A0B0E] text-white focus:outline-none focus:ring-1 focus:ring-[#3B82F6]" />
               </div>
               <div>
                 <label className="block text-xs uppercase tracking-widest font-bold text-[#888] mb-1">Category</label>
-                <input value={blogForm.category} onChange={e => setBlogForm({...blogForm, category: e.target.value})} className="w-full h-10 px-3 rounded-xl border border-[#22252D] bg-[#0A0B0E] text-white focus:outline-none focus:ring-1 focus:ring-[#F27D26]" placeholder="e.g. Security, Web3, Announcements" />
+                <input value={blogForm.category} onChange={e => setBlogForm({...blogForm, category: e.target.value})} className="w-full h-10 px-3 rounded-xl border border-[#22252D] bg-[#0A0B0E] text-white focus:outline-none focus:ring-1 focus:ring-[#3B82F6]" placeholder="e.g. Security, Web3, Announcements" />
               </div>
               <div>
                 <label className="block text-xs uppercase tracking-widest font-bold text-[#888] mb-1">Content (Markdown supported in logic, raw text for now)</label>
-                <textarea required value={blogForm.content} onChange={e => setBlogForm({...blogForm, content: e.target.value})} rows={8} className="w-full p-3 rounded-xl border border-[#22252D] bg-[#0A0B0E] text-white focus:outline-none focus:ring-1 focus:ring-[#F27D26]" />
+                <textarea required value={blogForm.content} onChange={e => setBlogForm({...blogForm, content: e.target.value})} rows={8} className="w-full p-3 rounded-xl border border-[#22252D] bg-[#0A0B0E] text-white focus:outline-none focus:ring-1 focus:ring-[#3B82F6]" />
               </div>
               <div className="flex items-center gap-2">
                 <input type="checkbox" checked={blogForm.published} onChange={e => setBlogForm({...blogForm, published: e.target.checked})} className="h-4 w-4" />
@@ -248,7 +248,7 @@ export default function Admin() {
                         <div className="text-white">{lead.company || '-'}</div>
                         <div className="text-xs text-[#555]">{lead.email}</div>
                       </td>
-                      <td className="px-6 py-4 text-[#F27D26] whitespace-nowrap">{lead.product_interest}</td>
+                      <td className="px-6 py-4 text-[#3B82F6] whitespace-nowrap">{lead.product_interest}</td>
                       <td className="px-6 py-4 whitespace-nowrap">{lead.created_at ? formatDate(lead.created_at.toDate()) : 'N/A'}</td>
                     </tr>
                   ))}
@@ -279,7 +279,7 @@ export default function Admin() {
                       <td className="px-6 py-4 font-bold text-white whitespace-nowrap">{order.product_id}</td>
                       <td className="px-6 py-4 font-mono text-white whitespace-nowrap">{formatCurrency(order.amount)}</td>
                       <td className="px-6 py-4 whitespace-nowrap">
-                        <span className="inline-flex items-center px-2 py-0.5 rounded-xl text-xs font-bold uppercase tracking-widest bg-[#0A0B0E] border border-[#F27D26]/50 text-[#F27D26]">
+                        <span className="inline-flex items-center px-2 py-0.5 rounded-xl text-xs font-bold uppercase tracking-widest bg-[#0A0B0E] border border-[#3B82F6]/50 text-[#3B82F6]">
                           {order.status}
                         </span>
                       </td>
@@ -312,7 +312,7 @@ export default function Admin() {
                       <td className="px-6 py-4 font-bold text-white max-w-[200px] truncate">{post.title}</td>
                       <td className="px-6 py-4 text-white whitespace-nowrap">{post.category}</td>
                       <td className="px-6 py-4 whitespace-nowrap">
-                        <span className={`inline-flex items-center px-2 py-0.5 rounded-xl text-xs font-bold uppercase tracking-widest bg-[#0A0B0E] border ${post.published ? 'border-[#F27D26]/50 text-[#F27D26]' : 'border-[#555] text-[#888]'}`}>
+                        <span className={`inline-flex items-center px-2 py-0.5 rounded-xl text-xs font-bold uppercase tracking-widest bg-[#0A0B0E] border ${post.published ? 'border-[#3B82F6]/50 text-[#3B82F6]' : 'border-[#555] text-[#888]'}`}>
                           {post.published ? 'Published' : 'Draft'}
                         </span>
                       </td>

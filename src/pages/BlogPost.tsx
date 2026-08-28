@@ -37,13 +37,13 @@ export default function BlogPost() {
         <meta name="description" content={post.content.substring(0, 150) + "..."} />
       </Helmet>
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-        <Link to="/blog" className="text-xs uppercase font-semibold text-[#F27D26] hover:underline mb-8 inline-block">
+        <Link to="/blog" className="text-xs uppercase font-semibold text-[#3B82F6] hover:underline mb-8 inline-block">
           &larr; Back to Blog
         </Link>
         
         <header className="mb-12 border-b border-[#22252D] pb-8">
           <div className="flex items-center gap-4 text-[10px] uppercase font-bold tracking-widest mb-4">
-            <span className="text-[#F27D26]">{post.category || 'General'}</span>
+            <span className="text-[#3B82F6]">{post.category || 'General'}</span>
             <span className="text-[#555]">•</span>
             <span className="text-[#888]">{post.created_at ? formatDate(post.created_at.toDate()) : ''}</span>
           </div>
@@ -60,7 +60,7 @@ export default function BlogPost() {
           )}
         </header>
 
-        <div className="prose prose-invert prose-orange max-w-none">
+        <div className="prose prose-invert prose-blue max-w-none">
           {post.content.split('\n').map((paragraph: string, idx: number) => (
             paragraph.trim() ? <p key={idx} className="text-[#888] mb-6 leading-relaxed text-lg">{paragraph}</p> : null
           ))}

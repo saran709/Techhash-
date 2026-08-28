@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import { signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, signInWithPopup, GoogleAuthProvider } from "firebase/auth";
+import React, { useState, useEffect } from "react";
+import { signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, signInWithRedirect, getRedirectResult, GoogleAuthProvider } from "firebase/auth";
 import { auth, db } from "@/lib/firebase";
 import { Button } from "@/components/ui/button";
 import { useNavigate, useLocation } from "react-router";
@@ -17,6 +17,29 @@ export default function Auth() {
   
   const navigate = useNavigate();
   const location = useLocation();
+
+  useEffect(() => {
+    const checkRedirectResult = async () => {
+      setLoading(true);
+      try {
+        const cred = await getRedirectResult(auth);
+        if (cred) {
+          await setDoc(doc(db, "users", cred.user.uid), {
+            name: cred.user.displayName || "User",
+            email: cred.user.email,
+            role: "Client",
+            marketing_opt_in: true,
+          }, { merge: true });
+          navigate("/dashboard");
+        }
+      } catch (err: any) {
+        setError(err.message || "An error occurred during Google Sign In");
+      } finally {
+        setLoading(false);
+      }
+    };
+    checkRedirectResult();
+  }, [navigate]);
 
   const handleAuth = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -53,26 +76,9 @@ export default function Auth() {
     try {
       setLoading(true);
       const provider = new GoogleAuthProvider();
-      const cred = await signInWithPopup(auth, provider);
-      
-      // We'll set the doc if it's the first time, but setDoc with merge: true is safer.
-      await setDoc(doc(db, "users", cred.user.uid), {
-        name: cred.user.displayName || "User",
-        email: cred.user.email,
-        role: "Client",
-        marketing_opt_in: true,
-      }, { merge: true });
-
-      navigate("/dashboard");
+      await signInWithRedirect(auth, provider);
     } catch (err: any) {
-      if (err.code === 'auth/popup-blocked') {
-        setError("Popup blocked by your browser. Please allow popups or open the app in a new tab to sign in with Google.");
-      } else if (err.code === 'auth/popup-closed-by-user') {
-        setError("Sign in was cancelled.");
-      } else {
-        setError(err.message || "An error occurred during Google Sign In");
-      }
-    } finally {
+      setError(err.message || "An error occurred during Google Sign In");
       setLoading(false);
     }
   };
@@ -96,25 +102,25 @@ export default function Auth() {
           {!isLogin && !isReset && (
             <div>
               <label className="block text-xs font-bold uppercase tracking-widest text-[#888]">Full Name</label>
-              <input type="text" required value={name} onChange={(e) => setName(e.target.value)} className="mt-1 w-full h-10 px-3 rounded-xl border border-[#22252D] hover:border-white/10 transition-colors bg-[#0A0B0E] text-white focus:outline-none focus:ring-1 focus:ring-[#F27D26]" />
+              <input type="text" required value={name} onChange={(e) => setName(e.target.value)} className="mt-1 w-full h-10 px-3 rounded-xl border border-[#22252D] hover:border-white/10 transition-colors bg-[#0A0B0E] text-white focus:outline-none focus:ring-1 focus:ring-[#3B82F6]" />
             </div>
           )}
 
           <div>
             <label className="block text-xs font-bold uppercase tracking-widest text-[#888]">Email address</label>
-            <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="mt-1 w-full h-10 px-3 rounded-xl border border-[#22252D] hover:border-white/10 transition-colors bg-[#0A0B0E] text-white focus:outline-none focus:ring-1 focus:ring-[#F27D26]" />
+            <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="mt-1 w-full h-10 px-3 rounded-xl border border-[#22252D] hover:border-white/10 transition-colors bg-[#0A0B0E] text-white focus:outline-none focus:ring-1 focus:ring-[#3B82F6]" />
           </div>
 
           {!isReset && (
             <div>
               <label className="block text-xs font-bold uppercase tracking-widest text-[#888]">Password</label>
-              <input type="password" required value={password} onChange={(e) => setPassword(e.target.value)} className="mt-1 w-full h-10 px-3 rounded-xl border border-[#22252D] hover:border-white/10 transition-colors bg-[#0A0B0E] text-white focus:outline-none focus:ring-1 focus:ring-[#F27D26]" />
+              <input type="password" required value={password} onChange={(e) => setPassword(e.target.value)} className="mt-1 w-full h-10 px-3 rounded-xl border border-[#22252D] hover:border-white/10 transition-colors bg-[#0A0B0E] text-white focus:outline-none focus:ring-1 focus:ring-[#3B82F6]" />
             </div>
           )}
 
           {isLogin && !isReset && (
             <div className="flex items-center justify-end">
-              <button type="button" onClick={() => setIsReset(true)} className="text-xs uppercase font-bold text-[#F27D26] hover:text-[#e06c1c]">
+              <button type="button" onClick={() => setIsReset(true)} className="text-xs uppercase font-bold text-[#3B82F6] hover:text-[#2563EB]">
                 Forgot your password?
               </button>
             </div>
@@ -152,11 +158,11 @@ export default function Auth() {
 
         <div className="mt-6 text-center text-xs">
           {isReset ? (
-            <button onClick={() => setIsReset(false)} className="font-bold uppercase tracking-wider text-[#F27D26] hover:text-[#e06c1c]">Back to login</button>
+            <button onClick={() => setIsReset(false)} className="font-bold uppercase tracking-wider text-[#3B82F6] hover:text-[#2563EB]">Back to login</button>
           ) : isLogin ? (
-            <span className="text-[#888]">Don't have an account? <button onClick={() => setIsLogin(false)} className="font-bold uppercase tracking-wider text-[#F27D26] hover:text-[#e06c1c]">Sign up</button></span>
+            <span className="text-[#888]">Don't have an account? <button onClick={() => setIsLogin(false)} className="font-bold uppercase tracking-wider text-[#3B82F6] hover:text-[#2563EB]">Sign up</button></span>
           ) : (
-            <span className="text-[#888]">Already have an account? <button onClick={() => setIsLogin(true)} className="font-bold uppercase tracking-wider text-[#F27D26] hover:text-[#e06c1c]">Sign in</button></span>
+            <span className="text-[#888]">Already have an account? <button onClick={() => setIsLogin(true)} className="font-bold uppercase tracking-wider text-[#3B82F6] hover:text-[#2563EB]">Sign in</button></span>
           )}
         </div>
       </div>

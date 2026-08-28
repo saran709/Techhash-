@@ -73,8 +73,8 @@ export default function DashboardDocuments() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {documents.map(doc => (
                 <div key={doc.id} className="p-4 border border-[#22252D] rounded-2xl bg-[#0A0B0E] flex items-start gap-4 hover:border-[#333] transition-colors group cursor-pointer" onClick={() => handleDownload(doc)}>
-                  <div className="w-10 h-10 rounded-xl bg-[#12141A] border border-[#22252D] flex items-center justify-center flex-shrink-0 group-hover:border-[#F27D26]/50 transition-colors">
-                    <FileText className="w-5 h-5 text-[#888] group-hover:text-[#F27D26] transition-colors" />
+                  <div className="w-10 h-10 rounded-xl bg-[#12141A] border border-[#22252D] flex items-center justify-center flex-shrink-0 group-hover:border-[#3B82F6]/50 transition-colors">
+                    <FileText className="w-5 h-5 text-[#888] group-hover:text-[#3B82F6] transition-colors" />
                   </div>
                   <div className="flex-1 min-w-0">
                     <h4 className="text-sm font-bold text-white truncate">{doc.title}</h4>
@@ -82,7 +82,7 @@ export default function DashboardDocuments() {
                       {doc.created_at ? formatDate(doc.created_at.toDate()) : 'Recent'}
                     </p>
                   </div>
-                  <button className="text-[#888] hover:text-[#F27D26] transition-colors" title="Download">
+                  <button className="text-[#888] hover:text-[#3B82F6] transition-colors" title="Download">
                     <Download className="w-4 h-4" />
                   </button>
                 </div>

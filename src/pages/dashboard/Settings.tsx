@@ -94,19 +94,19 @@ export default function DashboardSettings() {
             </div>
             <div>
               <label className="block text-xs font-bold uppercase tracking-widest text-[#888] mb-1">Full Name</label>
-              <input value={profile.name} onChange={(e) => setProfile({...profile, name: e.target.value})} type="text" className="w-full h-10 px-3 rounded-xl border border-[#22252D] bg-[#0A0B0E] text-white focus:outline-none focus:ring-1 focus:ring-[#F27D26]" />
+              <input value={profile.name} onChange={(e) => setProfile({...profile, name: e.target.value})} type="text" className="w-full h-10 px-3 rounded-xl border border-[#22252D] bg-[#0A0B0E] text-white focus:outline-none focus:ring-1 focus:ring-[#3B82F6]" />
             </div>
             <div>
               <label className="block text-xs font-bold uppercase tracking-widest text-[#888] mb-1">Company</label>
-              <input value={profile.company} onChange={(e) => setProfile({...profile, company: e.target.value})} type="text" className="w-full h-10 px-3 rounded-xl border border-[#22252D] bg-[#0A0B0E] text-white focus:outline-none focus:ring-1 focus:ring-[#F27D26]" />
+              <input value={profile.company} onChange={(e) => setProfile({...profile, company: e.target.value})} type="text" className="w-full h-10 px-3 rounded-xl border border-[#22252D] bg-[#0A0B0E] text-white focus:outline-none focus:ring-1 focus:ring-[#3B82F6]" />
             </div>
             <div>
               <label className="block text-xs font-bold uppercase tracking-widest text-[#888] mb-1">Phone</label>
-              <input value={profile.phone} onChange={(e) => setProfile({...profile, phone: e.target.value})} type="text" className="w-full h-10 px-3 rounded-xl border border-[#22252D] bg-[#0A0B0E] text-white focus:outline-none focus:ring-1 focus:ring-[#F27D26]" />
+              <input value={profile.phone} onChange={(e) => setProfile({...profile, phone: e.target.value})} type="text" className="w-full h-10 px-3 rounded-xl border border-[#22252D] bg-[#0A0B0E] text-white focus:outline-none focus:ring-1 focus:ring-[#3B82F6]" />
             </div>
             <div>
               <label className="block text-xs font-bold uppercase tracking-widest text-[#888] mb-1">GSTIN</label>
-              <input value={profile.gstin} onChange={(e) => setProfile({...profile, gstin: e.target.value})} type="text" className="w-full h-10 px-3 rounded-xl border border-[#22252D] bg-[#0A0B0E] text-white focus:outline-none focus:ring-1 focus:ring-[#F27D26] uppercase" />
+              <input value={profile.gstin} onChange={(e) => setProfile({...profile, gstin: e.target.value})} type="text" className="w-full h-10 px-3 rounded-xl border border-[#22252D] bg-[#0A0B0E] text-white focus:outline-none focus:ring-1 focus:ring-[#3B82F6] uppercase" />
             </div>
             
             <div className="pt-4">

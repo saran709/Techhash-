@@ -132,7 +132,7 @@ export default function DashboardProducts() {
                 <div className="flex items-center gap-4">
                   <div className="text-right">
                     <p className="font-mono text-white font-bold">{formatCurrency(order.amount || 0)}</p>
-                    <span className={`inline-flex items-center px-2 py-0.5 mt-1 rounded-xl text-xs font-bold uppercase tracking-widest bg-[#0A0B0E] border ${isActive ? 'border-[#F27D26]/50 text-[#F27D26]' : 'border-neutral-500/50 text-neutral-400'}`}>
+                    <span className={`inline-flex items-center px-2 py-0.5 mt-1 rounded-xl text-xs font-bold uppercase tracking-widest bg-[#0A0B0E] border ${isActive ? 'border-[#3B82F6]/50 text-[#3B82F6]' : 'border-neutral-500/50 text-neutral-400'}`}>
                       {order.status}
                     </span>
                   </div>

@@ -27,5 +27,5 @@ body {
 
 /* Subtle glow utility for brand */
 .brand-glow {
-  box-shadow: 0 0 20px -5px rgba(242, 125, 38, 0.15);
+  box-shadow: 0 0 20px -5px rgba(59, 130, 246, 0.15);
 }

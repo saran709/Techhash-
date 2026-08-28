@@ -47,7 +47,7 @@ export default function Products() {
             <span className="text-white font-bold font-serif">TH</span>
           </div>
           <div className="h-1 w-24 bg-[#12141A] rounded-full overflow-hidden">
-             <div className="h-full bg-[#F27D26] w-1/2 animate-[spin_2s_linear_infinite]" style={{ transformOrigin: 'left' }}></div>
+             <div className="h-full bg-[#3B82F6] w-1/2 animate-[spin_2s_linear_infinite]" style={{ transformOrigin: 'left' }}></div>
           </div>
         </div>
       </div>
@@ -67,11 +67,11 @@ export default function Products() {
         
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 gap-6 lg:gap-8">
           {mainProducts.map((product) => (
-            <div key={product.id} className={`flex flex-col rounded-3xl p-8 relative ${product.id === 'pro' ? 'bg-[#12141A] border border-[#F27D26]/30 shadow-[0_0_30px_-5px_rgba(242,125,38,0.1)] transform md:-translate-y-2' : 'bg-[#12141A] border border-[#22252D] hover:border-white/10 transition-colors'}`}>
+            <div key={product.id} className={`flex flex-col rounded-3xl p-8 relative ${product.id === 'pro' ? 'bg-[#12141A] border border-[#3B82F6]/30 shadow-[0_0_30px_-5px_rgba(59,130,246,0.1)] transform md:-translate-y-2' : 'bg-[#12141A] border border-[#22252D] hover:border-white/10 transition-colors'}`}>
               {product.id === 'pro' && (
                 <>
-                  <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-[#F27D26]/0 via-[#F27D26] to-[#F27D26]/0" />
-                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#F27D26] text-black text-xs font-bold px-4 py-1 rounded-full uppercase tracking-wide">
+                  <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-[#3B82F6]/0 via-[#3B82F6] to-[#3B82F6]/0" />
+                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#3B82F6] text-black text-xs font-bold px-4 py-1 rounded-full uppercase tracking-wide">
                     Popular
                   </div>
                 </>
@@ -90,7 +90,7 @@ export default function Products() {
               <ul className="mb-10 space-y-4">
                 {product.features.map((feature, i) => (
                   <li key={i} className="flex items-start">
-                    <CheckCircle2 className="h-5 w-5 flex-shrink-0 text-[#F27D26] mr-3" />
+                    <CheckCircle2 className="h-5 w-5 flex-shrink-0 text-[#3B82F6] mr-3" />
                     <span className="text-sm text-[#e0e0e0] leading-relaxed">{feature}</span>
                   </li>
                 ))}

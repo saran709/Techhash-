@@ -58,7 +58,7 @@ export default function DashboardBilling() {
         ]
       ],
       theme: 'grid',
-      headStyles: { fillColor: [242, 125, 38] }
+      headStyles: { fillColor: [59, 130, 246] }
     });
 
     doc.save(`${invoice.invoice_number}.pdf`);
@@ -105,7 +105,7 @@ export default function DashboardBilling() {
                         </span>
                       </td>
                       <td className="px-4 py-4 text-right whitespace-nowrap">
-                        <button onClick={() => handleDownloadPDF(invoice)} className="text-[#F27D26] hover:text-[#e06c1c] transition-colors flex items-center justify-end w-full gap-2">
+                        <button onClick={() => handleDownloadPDF(invoice)} className="text-[#3B82F6] hover:text-[#2563EB] transition-colors flex items-center justify-end w-full gap-2">
                            <Download className="w-3 h-3" />
                            <span className="text-xs font-bold uppercase tracking-widest">Download</span>
                         </button>

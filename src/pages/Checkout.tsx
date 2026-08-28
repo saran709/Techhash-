@@ -121,7 +121,7 @@ export default function Checkout() {
           email: auth.currentUser?.email || "",
         },
         theme: {
-          color: "#F27D26",
+          color: "#3B82F6",
         },
       };
 
@@ -172,7 +172,7 @@ export default function Checkout() {
                   type="checkbox" 
                   checked={isBusiness}
                   onChange={(e) => setIsBusiness(e.target.checked)}
-                  className="h-4 w-4 text-[#F27D26] focus:ring-[#F27D26] border-[#22252D] bg-[#0A0B0E] rounded" 
+                  className="h-4 w-4 text-[#3B82F6] focus:ring-[#3B82F6] border-[#22252D] bg-[#0A0B0E] rounded" 
                 />
                 <label htmlFor="business-buyer" className="ml-3 block text-xs font-bold uppercase tracking-widest text-[#888]">
                   Registered business (GSTIN)
@@ -183,11 +183,11 @@ export default function Checkout() {
                 <div className="space-y-4 p-4 bg-[#0A0B0E] rounded-xl border border-[#22252D]">
                   <div>
                     <label className="block text-xs font-bold uppercase tracking-widest text-[#888]">Company Name</label>
-                    <input type="text" required value={companyName} onChange={(e) => setCompanyName(e.target.value)} className="mt-1 w-full h-10 px-3 rounded-xl border border-[#22252D] bg-[#12141A] text-white focus:outline-none focus:ring-1 focus:ring-[#F27D26]" />
+                    <input type="text" required value={companyName} onChange={(e) => setCompanyName(e.target.value)} className="mt-1 w-full h-10 px-3 rounded-xl border border-[#22252D] bg-[#12141A] text-white focus:outline-none focus:ring-1 focus:ring-[#3B82F6]" />
                   </div>
                   <div>
                     <label className="block text-xs font-bold uppercase tracking-widest text-[#888]">GSTIN</label>
-                    <input type="text" required value={gstin} onChange={(e) => setGstin(e.target.value)} placeholder="22AAAAA0000A1Z5" className="mt-1 w-full h-10 px-3 rounded-xl border border-[#22252D] bg-[#12141A] text-white focus:outline-none focus:ring-1 focus:ring-[#F27D26] uppercase placeholder:text-[#555]" />
+                    <input type="text" required value={gstin} onChange={(e) => setGstin(e.target.value)} placeholder="22AAAAA0000A1Z5" className="mt-1 w-full h-10 px-3 rounded-xl border border-[#22252D] bg-[#12141A] text-white focus:outline-none focus:ring-1 focus:ring-[#3B82F6] uppercase placeholder:text-[#555]" />
                   </div>
                 </div>
               )}

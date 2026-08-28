@@ -82,11 +82,11 @@ export default function DashboardSupport() {
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
               <label className="block text-xs font-bold uppercase tracking-widest text-[#888] mb-1">Subject</label>
-              <input required value={subject} onChange={(e) => setSubject(e.target.value)} type="text" className="w-full h-10 px-3 rounded-xl border border-[#22252D] bg-[#0A0B0E] text-white focus:outline-none focus:ring-1 focus:ring-[#F27D26]" placeholder="Issue subject" />
+              <input required value={subject} onChange={(e) => setSubject(e.target.value)} type="text" className="w-full h-10 px-3 rounded-xl border border-[#22252D] bg-[#0A0B0E] text-white focus:outline-none focus:ring-1 focus:ring-[#3B82F6]" placeholder="Issue subject" />
             </div>
             <div>
               <label className="block text-xs font-bold uppercase tracking-widest text-[#888] mb-1">Message</label>
-              <textarea required value={message} onChange={(e) => setMessage(e.target.value)} rows={4} className="w-full p-3 rounded-xl border border-[#22252D] bg-[#0A0B0E] text-white focus:outline-none focus:ring-1 focus:ring-[#F27D26]" placeholder="Describe your issue..." />
+              <textarea required value={message} onChange={(e) => setMessage(e.target.value)} rows={4} className="w-full p-3 rounded-xl border border-[#22252D] bg-[#0A0B0E] text-white focus:outline-none focus:ring-1 focus:ring-[#3B82F6]" placeholder="Describe your issue..." />
             </div>
             <Button type="submit" disabled={submitting}>
               {submitting ? "Submitting..." : "Submit Ticket"}
@@ -112,7 +112,7 @@ export default function DashboardSupport() {
                 <div key={ticket.id} className="p-4 border border-[#22252D] rounded-2xl bg-[#0A0B0E]">
                   <div className="flex justify-between items-start mb-2">
                     <h4 className="font-bold text-white text-sm">{ticket.subject}</h4>
-                    <span className={`inline-flex items-center px-2 py-0.5 rounded-xl text-xs font-bold uppercase tracking-widest bg-[#0A0B0E] border ${ticket.status === 'open' ? 'border-[#F27D26]/50 text-[#F27D26]' : 'border-neutral-500/50 text-neutral-400'}`}>
+                    <span className={`inline-flex items-center px-2 py-0.5 rounded-xl text-xs font-bold uppercase tracking-widest bg-[#0A0B0E] border ${ticket.status === 'open' ? 'border-[#3B82F6]/50 text-[#3B82F6]' : 'border-neutral-500/50 text-neutral-400'}`}>
                       {ticket.status}
                     </span>
                   </div>

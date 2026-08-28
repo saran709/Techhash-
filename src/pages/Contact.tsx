@@ -65,7 +65,7 @@ export default function Contact() {
     return (
       <div className="py-24 bg-[#0A0B0E] min-h-[calc(100vh-80px)] flex items-center justify-center">
         <div className="max-w-md w-full mx-auto text-center p-8 bg-[#12141A] rounded-3xl border border-[#22252D]">
-          <div className="w-16 h-16 bg-[#F27D26]/10 text-[#F27D26] rounded-full flex items-center justify-center mx-auto mb-6">
+          <div className="w-16 h-16 bg-[#3B82F6]/10 text-[#3B82F6] rounded-full flex items-center justify-center mx-auto mb-6">
             <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
             </svg>
@@ -94,11 +94,11 @@ export default function Contact() {
                 <p className="text-[#888] text-sm mb-8">Fill out the form and our team will get back to you within 24 hours.</p>
                 <div className="space-y-6 text-sm">
                   <div className="flex items-start gap-4">
-                    <svg className="w-5 h-5 text-[#F27D26] mt-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.243-4.243a8 8 0 1111.314 0z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                    <svg className="w-5 h-5 text-[#3B82F6] mt-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.243-4.243a8 8 0 1111.314 0z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
                     <span className="text-[#e5e5e5]">TrustHash Solutions<br />Salem, Tamil Nadu<br />India</span>
                   </div>
                   <div className="flex items-center gap-4">
-                    <svg className="w-5 h-5 text-[#F27D26]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+                    <svg className="w-5 h-5 text-[#3B82F6]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
                     <span className="text-[#e5e5e5]">contact@trusthash.com</span>
                   </div>
                 </div>
@@ -111,28 +111,28 @@ export default function Contact() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <div className="space-y-2">
                     <label htmlFor="name" className="text-xs uppercase font-semibold text-[#888]">Name *</label>
-                    <input required id="name" name="name" type="text" className="w-full flex h-10 rounded-xl border border-[#22252D] hover:border-white/10 transition-colors bg-[#0A0B0E] text-white px-3 py-2 text-sm placeholder:text-[#555] focus:outline-none focus:ring-1 focus:ring-[#F27D26]" placeholder="John Doe" />
+                    <input required id="name" name="name" type="text" className="w-full flex h-10 rounded-xl border border-[#22252D] hover:border-white/10 transition-colors bg-[#0A0B0E] text-white px-3 py-2 text-sm placeholder:text-[#555] focus:outline-none focus:ring-1 focus:ring-[#3B82F6]" placeholder="John Doe" />
                   </div>
                   <div className="space-y-2">
                     <label htmlFor="email" className="text-xs uppercase font-semibold text-[#888]">Email *</label>
-                    <input required id="email" name="email" type="email" className="w-full flex h-10 rounded-xl border border-[#22252D] hover:border-white/10 transition-colors bg-[#0A0B0E] text-white px-3 py-2 text-sm placeholder:text-[#555] focus:outline-none focus:ring-1 focus:ring-[#F27D26]" placeholder="john@example.com" />
+                    <input required id="email" name="email" type="email" className="w-full flex h-10 rounded-xl border border-[#22252D] hover:border-white/10 transition-colors bg-[#0A0B0E] text-white px-3 py-2 text-sm placeholder:text-[#555] focus:outline-none focus:ring-1 focus:ring-[#3B82F6]" placeholder="john@example.com" />
                   </div>
                 </div>
                 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <div className="space-y-2">
                     <label htmlFor="phone" className="text-xs uppercase font-semibold text-[#888]">Phone</label>
-                    <input id="phone" name="phone" type="tel" className="w-full flex h-10 rounded-xl border border-[#22252D] hover:border-white/10 transition-colors bg-[#0A0B0E] text-white px-3 py-2 text-sm placeholder:text-[#555] focus:outline-none focus:ring-1 focus:ring-[#F27D26]" placeholder="+91 98765 43210" />
+                    <input id="phone" name="phone" type="tel" className="w-full flex h-10 rounded-xl border border-[#22252D] hover:border-white/10 transition-colors bg-[#0A0B0E] text-white px-3 py-2 text-sm placeholder:text-[#555] focus:outline-none focus:ring-1 focus:ring-[#3B82F6]" placeholder="+91 98765 43210" />
                   </div>
                   <div className="space-y-2">
                     <label htmlFor="company" className="text-xs uppercase font-semibold text-[#888]">Company</label>
-                    <input id="company" name="company" type="text" className="w-full flex h-10 rounded-xl border border-[#22252D] hover:border-white/10 transition-colors bg-[#0A0B0E] text-white px-3 py-2 text-sm placeholder:text-[#555] focus:outline-none focus:ring-1 focus:ring-[#F27D26]" placeholder="Acme Inc." />
+                    <input id="company" name="company" type="text" className="w-full flex h-10 rounded-xl border border-[#22252D] hover:border-white/10 transition-colors bg-[#0A0B0E] text-white px-3 py-2 text-sm placeholder:text-[#555] focus:outline-none focus:ring-1 focus:ring-[#3B82F6]" placeholder="Acme Inc." />
                   </div>
                 </div>
 
                 <div className="space-y-2">
                   <label htmlFor="product_interest" className="text-xs uppercase font-semibold text-[#888]">Product Interest</label>
-                  <select id="product_interest" name="product_interest" value={productInterest} onChange={e => setProductInterest(e.target.value)} className="w-full flex h-10 rounded-xl border border-[#22252D] hover:border-white/10 transition-colors bg-[#0A0B0E] text-white px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-[#F27D26]">
+                  <select id="product_interest" name="product_interest" value={productInterest} onChange={e => setProductInterest(e.target.value)} className="w-full flex h-10 rounded-xl border border-[#22252D] hover:border-white/10 transition-colors bg-[#0A0B0E] text-white px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-[#3B82F6]">
                     <option value="General Inquiry">General Inquiry</option>
                     <option value="DAppLaunchr Starter">DAppLaunchr Starter</option>
                     <option value="DAppLaunchr Pro">DAppLaunchr Pro</option>
@@ -145,7 +145,7 @@ export default function Contact() {
 
                 <div className="space-y-2">
                   <label htmlFor="message" className="text-xs uppercase font-semibold text-[#888]">Message *</label>
-                  <textarea required id="message" name="message" rows={4} className="w-full flex rounded-xl border border-[#22252D] hover:border-white/10 transition-colors bg-[#0A0B0E] text-white px-3 py-2 text-sm placeholder:text-[#555] focus:outline-none focus:ring-1 focus:ring-[#F27D26]" placeholder="How can we help you?"></textarea>
+                  <textarea required id="message" name="message" rows={4} className="w-full flex rounded-xl border border-[#22252D] hover:border-white/10 transition-colors bg-[#0A0B0E] text-white px-3 py-2 text-sm placeholder:text-[#555] focus:outline-none focus:ring-1 focus:ring-[#3B82F6]" placeholder="How can we help you?"></textarea>
                 </div>
 
                 <Button type="submit" variant="default" className="w-full" disabled={loading}>

@@ -45,7 +45,7 @@ export default function App() {
             <span className="text-white font-bold font-serif">TH</span>
           </div>
           <div className="h-1 w-24 bg-[#12141A] rounded-full overflow-hidden">
-             <div className="h-full bg-[#F27D26] w-1/2 animate-[spin_2s_linear_infinite]" style={{ transformOrigin: 'left' }}></div>
+             <div className="h-full bg-[#3B82F6] w-1/2 animate-[spin_2s_linear_infinite]" style={{ transformOrigin: 'left' }}></div>
           </div>
         </div>
       </div>
@@ -61,16 +61,16 @@ export default function App() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#0A0B0E] text-[#e0e0e0] font-sans flex flex-col overflow-x-hidden selection:bg-[#F27D26]/30">
+    <div className="min-h-screen bg-[#0A0B0E] text-[#e0e0e0] font-sans flex flex-col overflow-x-hidden selection:bg-[#3B82F6]/30">
       {/* Top Navbar */}
       <header className="sticky top-0 z-50 h-20 border-b border-[#22252D] flex items-center justify-between px-4 sm:px-10 bg-[#0A0B0E]/80 backdrop-blur-md">
         <div className="w-full mx-auto max-w-7xl flex items-center justify-between">
           <Link to="/" className="flex items-center gap-4 group">
-            <div className="w-10 h-10 bg-[#F27D26] flex items-center justify-center rounded-xl shadow-[0_0_15px_-3px_rgba(242,125,38,0.4)] group-hover:shadow-[0_0_20px_-3px_rgba(242,125,38,0.6)] transition-all">
+            <div className="w-10 h-10 bg-[#3B82F6] flex items-center justify-center rounded-xl shadow-[0_0_15px_-3px_rgba(59,130,246,0.4)] group-hover:shadow-[0_0_20px_-3px_rgba(59,130,246,0.6)] transition-all">
               <span className="text-black font-black text-xl font-serif">TH</span>
             </div>
             <div className="flex flex-col">
-              <span className="font-serif text-2xl tracking-tight text-white leading-none">TrustHash <span className="text-[#F27D26]">Solutions</span></span>
+              <span className="font-serif text-2xl tracking-tight text-white leading-none">TrustHash <span className="text-[#3B82F6]">Solutions</span></span>
               <span className="text-xs uppercase tracking-widest text-[#888] font-semibold hidden sm:block mt-1">Learn • Build • Transform</span>
             </div>
           </Link>
@@ -92,9 +92,9 @@ export default function App() {
               <div className="flex items-center gap-3">
                 <div className="text-right hidden md:block">
                   <p className="text-sm font-bold text-white">{user.displayName || "Client Portal"}</p>
-                  <Link to="/dashboard" className="text-xs text-[#F27D26] hover:text-white transition-colors uppercase tracking-widest font-bold">Open Dashboard</Link>
+                  <Link to="/dashboard" className="text-xs text-[#3B82F6] hover:text-white transition-colors uppercase tracking-widest font-bold">Open Dashboard</Link>
                 </div>
-                <Link to="/dashboard" className="w-10 h-10 rounded-full bg-[#12141A] border border-[#22252D] hover:border-[#F27D26]/50 transition-colors flex items-center justify-center text-white text-xs overflow-hidden cursor-pointer">
+                <Link to="/dashboard" className="w-10 h-10 rounded-full bg-[#12141A] border border-[#22252D] hover:border-[#3B82F6]/50 transition-colors flex items-center justify-center text-white text-xs overflow-hidden cursor-pointer">
                    {user.photoURL ? <img src={user.photoURL} alt="User" /> : <span className="font-serif">TH</span>}
                 </Link>
               </div>
@@ -119,7 +119,7 @@ export default function App() {
               <Link 
                 key={link.path} 
                 to={link.path} 
-                className={`py-2 border-b border-[#22252D]/50 ${location.pathname === link.path ? 'text-[#F27D26] font-semibold' : 'text-white'}`}
+                className={`py-2 border-b border-[#22252D]/50 ${location.pathname === link.path ? 'text-[#3B82F6] font-semibold' : 'text-white'}`}
               >
                 {link.name}
               </Link>

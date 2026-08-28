@@ -6,7 +6,7 @@ export default function About() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mx-auto text-center mb-16">
           <h1 className="font-serif text-4xl tracking-tight text-white sm:text-5xl mb-6">
-            Pioneering the Future of <span className="text-[#F27D26]">Trust</span>
+            Pioneering the Future of <span className="text-[#3B82F6]">Trust</span>
           </h1>
           <p className="text-lg text-[#888] leading-relaxed">
             At TrustHash Solutions, we believe that the next generation of digital infrastructure must be built on verifiable transparency, cryptographic security, and borderless access. We are a collective of engineers and blockchain veterans dedicated to accelerating Web3 adoption.
@@ -21,15 +21,15 @@ export default function About() {
             </p>
             <div className="space-y-4">
               <div className="flex items-center gap-3">
-                <div className="w-1.5 h-1.5 rounded-full bg-[#F27D26]" />
+                <div className="w-1.5 h-1.5 rounded-full bg-[#3B82F6]" />
                 <span className="text-[#e5e5e5] text-sm">Enterprise-grade infrastructure</span>
               </div>
               <div className="flex items-center gap-3">
-                <div className="w-1.5 h-1.5 rounded-full bg-[#F27D26]" />
+                <div className="w-1.5 h-1.5 rounded-full bg-[#3B82F6]" />
                 <span className="text-[#e5e5e5] text-sm">Automated node deployments</span>
               </div>
               <div className="flex items-center gap-3">
-                <div className="w-1.5 h-1.5 rounded-full bg-[#F27D26]" />
+                <div className="w-1.5 h-1.5 rounded-full bg-[#3B82F6]" />
                 <span className="text-[#e5e5e5] text-sm">Secure-by-default architecture</span>
               </div>
             </div>

@@ -34,7 +34,7 @@ export default function ProductDetails() {
     <div className="bg-[#0A0B0E] min-h-[calc(100vh-80px)] py-24">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <div className="mb-8">
-          <Link to="/products" className="text-xs font-bold uppercase tracking-widest text-[#F27D26] hover:underline">
+          <Link to="/products" className="text-xs font-bold uppercase tracking-widest text-[#3B82F6] hover:underline">
             &larr; Back to Products
           </Link>
         </div>
@@ -43,7 +43,7 @@ export default function ProductDetails() {
           <div className="flex justify-between items-start flex-col md:flex-row gap-8 mb-12">
             <div className="flex-1">
               {product.tier && (
-                <span className="inline-block px-3 py-1 bg-[#1a1410] border border-[#F27D26]/30 text-[#F27D26] text-xs uppercase font-semibold tracking-widest rounded-xl mb-4">
+                <span className="inline-block px-3 py-1 bg-[#1a1410] border border-[#3B82F6]/30 text-[#3B82F6] text-xs uppercase font-semibold tracking-widest rounded-xl mb-4">
                   {product.tier === 'addon' ? 'Add-on / Service' : `${product.tier} Tier`}
                 </span>
               )}
@@ -73,7 +73,7 @@ export default function ProductDetails() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {product.features?.map((feature: string, i: number) => (
                 <div key={i} className="flex items-start">
-                  <svg className="h-5 w-5 flex-shrink-0 text-[#F27D26] mr-3 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                  <svg className="h-5 w-5 flex-shrink-0 text-[#3B82F6] mr-3 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
                     <path fillRule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clipRule="evenodd" />
                   </svg>
                   <span className="text-[#e5e5e5] text-sm">{feature}</span>

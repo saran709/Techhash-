@@ -54,17 +54,17 @@ function ProjectList() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {projects.map(project => (
                 <Link key={project.id} to={`/dashboard/projects/${project.id}`} className="block group">
-                  <div className="p-5 border border-[#22252D] rounded-2xl bg-[#0A0B0E] group-hover:border-[#F27D26]/50 transition-colors h-full flex flex-col">
+                  <div className="p-5 border border-[#22252D] rounded-2xl bg-[#0A0B0E] group-hover:border-[#3B82F6]/50 transition-colors h-full flex flex-col">
                     <div className="flex justify-between items-start mb-2">
-                      <h4 className="font-bold text-white group-hover:text-[#F27D26] transition-colors">{project.name}</h4>
-                      <span className="inline-flex items-center px-2 py-0.5 rounded-xl text-xs font-bold uppercase tracking-widest bg-[#12141A] border border-[#F27D26]/50 text-[#F27D26]">
+                      <h4 className="font-bold text-white group-hover:text-[#3B82F6] transition-colors">{project.name}</h4>
+                      <span className="inline-flex items-center px-2 py-0.5 rounded-xl text-xs font-bold uppercase tracking-widest bg-[#12141A] border border-[#3B82F6]/50 text-[#3B82F6]">
                         {project.status || 'Provisioning'}
                       </span>
                     </div>
                     <p className="text-xs text-[#888] mb-6 flex-1 line-clamp-2">{project.description}</p>
                     <div className="flex justify-between items-center text-xs uppercase font-semibold tracking-widest text-[#555]">
                       <span>Created: {project.created_at ? formatDate(project.created_at.toDate()) : 'Recent'}</span>
-                      <span className="text-[#F27D26] opacity-0 group-hover:opacity-100 transition-opacity">View Details &rarr;</span>
+                      <span className="text-[#3B82F6] opacity-0 group-hover:opacity-100 transition-opacity">View Details &rarr;</span>
                     </div>
                   </div>
                 </Link>
@@ -138,7 +138,7 @@ function ProjectDetail() {
             <h2 className="font-serif text-2xl tracking-tight text-white mb-2">{project.name}</h2>
             <p className="text-[#888] text-sm">{project.description}</p>
           </div>
-          <span className="inline-flex items-center px-3 py-1 rounded-xl text-xs font-bold uppercase tracking-widest bg-[#0A0B0E] border border-[#F27D26]/50 text-[#F27D26]">
+          <span className="inline-flex items-center px-3 py-1 rounded-xl text-xs font-bold uppercase tracking-widest bg-[#0A0B0E] border border-[#3B82F6]/50 text-[#3B82F6]">
             {project.status || 'Provisioning'}
           </span>
         </div>

@@ -57,7 +57,7 @@ const DashboardHome = () => {
       <h2 className="font-serif text-3xl tracking-tight text-white">Welcome back, {auth.currentUser?.displayName || 'User'}</h2>
       
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div className="bg-[#12141A] p-8 rounded-2xl border border-[#22252D] hover:border-[#F27D26]/30 transition-colors shadow-sm">
+        <div className="bg-[#12141A] p-8 rounded-2xl border border-[#22252D] hover:border-[#3B82F6]/30 transition-colors shadow-sm">
           <h3 className="text-xs uppercase font-semibold tracking-widest text-[#888]">Active Subscriptions</h3>
           <p className="text-4xl font-serif text-white mt-4">{orders.filter(o => o.status === 'active').length}</p>
         </div>
@@ -80,7 +80,7 @@ const DashboardHome = () => {
             <div className="text-center py-16">
               <Package className="w-12 h-12 text-[#22252D] mx-auto mb-6" />
               <p className="text-[#888] text-base">No active orders or subscriptions found.</p>
-              <Link to="/products" className="inline-block mt-6 text-[#F27D26] hover:text-[#d96d1f] transition-colors font-semibold uppercase text-xs tracking-widest bg-[#F27D26]/10 px-4 py-2 rounded-lg">Explore our products</Link>
+              <Link to="/products" className="inline-block mt-6 text-[#3B82F6] hover:text-[#2563EB] transition-colors font-semibold uppercase text-xs tracking-widest bg-[#3B82F6]/10 px-4 py-2 rounded-lg">Explore our products</Link>
             </div>
           ) : (
             <div className="space-y-4">
@@ -92,7 +92,7 @@ const DashboardHome = () => {
                   </div>
                   <div className="text-right">
                     <p className="font-mono text-white font-semibold text-lg">{formatCurrency(order.amount || 0)}</p>
-                    <span className={`inline-flex items-center px-3 py-1 mt-2 rounded-full text-[10px] font-bold uppercase tracking-widest ${order.status === 'active' || order.status === 'paid' ? 'bg-[#F27D26]/10 text-[#F27D26]' : 'bg-white/5 text-[#888]'}`}>
+                    <span className={`inline-flex items-center px-3 py-1 mt-2 rounded-full text-[10px] font-bold uppercase tracking-widest ${order.status === 'active' || order.status === 'paid' ? 'bg-[#3B82F6]/10 text-[#3B82F6]' : 'bg-white/5 text-[#888]'}`}>
                       {order.status}
                     </span>
                   </div>
@@ -122,9 +122,11 @@ export default function Dashboard() {
   }, [location]);
 
   const handleLogout = async () => {
-    if (confirm("Are you sure you want to log out?")) {
+    try {
       await signOut(auth);
       navigate("/");
+    } catch (error) {
+      console.error("Error signing out:", error);
     }
   };
 
