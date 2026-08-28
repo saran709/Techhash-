@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { collection, getDocs, query, orderBy, where } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 import { formatDate } from "@/lib/utils";
+import { Helmet } from "react-helmet-async";
 
 export default function Blog() {
   const [posts, setPosts] = useState<any[]>([]);
@@ -25,6 +26,10 @@ export default function Blog() {
 
   return (
     <div className="py-24 bg-[#0A0B0E] min-h-[calc(100vh-80px)]">
+      <Helmet>
+        <title>Insights & News - TrustHash Solutions</title>
+        <meta name="description" content="Read our latest insights, case studies, and engineering updates on Blockchain, AI, and enterprise software." />
+      </Helmet>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-16">
           <h1 className="font-serif text-4xl tracking-tight text-white sm:text-5xl">Insights & Updates</h1>

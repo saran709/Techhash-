@@ -13,6 +13,7 @@ export default function DashboardSupport() {
   const [message, setMessage] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
 
   const fetchTickets = async () => {
     if (!auth.currentUser) return;
@@ -36,6 +37,7 @@ export default function DashboardSupport() {
     if (!auth.currentUser) return;
     setSubmitting(true);
     setError("");
+    setSuccess("");
     
     try {
       await addDoc(collection(db, "support_tickets"), {
@@ -50,7 +52,8 @@ export default function DashboardSupport() {
       setMessage("");
       setShowForm(false);
       fetchTickets();
-      alert("Ticket submitted successfully. Our team will contact you shortly.");
+      setSuccess("Ticket submitted successfully. Our team will contact you shortly.");
+      setTimeout(() => setSuccess(""), 5000);
     } catch (err: any) {
       console.error("Error submitting ticket:", err);
       setError(err.message || "Failed to submit ticket.");
@@ -70,7 +73,8 @@ export default function DashboardSupport() {
         </Button>
       </div>
       
-      {error && <div className="p-4 text-red-500 bg-red-500/10 rounded-2xl">{error}</div>}
+      {error && <div className="p-4 text-red-500 bg-red-500/10 rounded-2xl text-sm font-medium border border-red-500/20">{error}</div>}
+      {success && <div className="p-4 text-green-500 bg-green-500/10 rounded-2xl text-sm font-medium border border-green-500/20">{success}</div>}
 
       {showForm && (
         <div className="bg-[#12141A] rounded-2xl border border-[#22252D] p-6 mb-6">

@@ -21,6 +21,8 @@ export default function Admin() {
   // Blog form state
   const [showBlogForm, setShowBlogForm] = useState(false);
   const [blogForm, setBlogForm] = useState({ title: '', category: '', content: '', published: true });
+  const [formError, setFormError] = useState("");
+  const [formSuccess, setFormSuccess] = useState("");
 
   const fetchAdminData = async () => {
     try {
@@ -93,6 +95,8 @@ export default function Admin() {
 
   const handleBlogSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setFormError("");
+    setFormSuccess("");
     if (!blogForm.title || !blogForm.content) return;
     
     try {
@@ -105,9 +109,11 @@ export default function Admin() {
       setBlogForm({ title: '', category: '', content: '', published: true });
       await logAdminAction("CREATE_BLOG", `Created blog post: ${blogForm.title}`);
       fetchAdminData();
-    } catch (error) {
+      setFormSuccess("Blog post published successfully.");
+      setTimeout(() => setFormSuccess(""), 5000);
+    } catch (error: any) {
       console.error("Error adding blog post", error);
-      alert("Failed to add blog post. Ensure you have Content Admin role.");
+      setFormError(error.message || "Failed to add blog post. Ensure you have Content Admin role.");
     }
   };
 
@@ -198,6 +204,8 @@ export default function Admin() {
         {activeTab === 'cms' && showBlogForm && (
           <div className="bg-[#12141A] border border-[#22252D] p-6 rounded-2xl mb-8">
             <h3 className="text-white font-bold mb-4">Create Blog Post</h3>
+            {formError && <div className="mb-4 p-4 text-red-500 bg-red-500/10 rounded-2xl text-sm font-medium border border-red-500/20">{formError}</div>}
+            {formSuccess && <div className="mb-4 p-4 text-green-500 bg-green-500/10 rounded-2xl text-sm font-medium border border-green-500/20">{formSuccess}</div>}
             <form onSubmit={handleBlogSubmit} className="space-y-4">
               <div>
                 <label className="block text-xs uppercase tracking-widest font-bold text-[#888] mb-1">Title</label>

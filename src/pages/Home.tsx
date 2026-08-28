@@ -1,10 +1,15 @@
 import { Link } from "react-router";
 import { ArrowRight, Code, Cpu, GraduationCap, ShieldCheck, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Helmet } from "react-helmet-async";
 
 export default function Home() {
   return (
     <div className="flex flex-col min-h-screen">
+      <Helmet>
+        <title>TrustHash Solutions - Enterprise Blockchain & AI Services</title>
+        <meta name="description" content="Enterprise-grade Blockchain, AI, and Software Development services for startups and institutions. Scale seamlessly with TrustHash Solutions." />
+      </Helmet>
       {/* Hero Section */}
       <section className="relative px-4 py-24 sm:px-6 sm:py-32 lg:px-8 bg-[#0A0B0E] text-white overflow-hidden">
         {/* Subtle background glow */}

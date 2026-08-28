@@ -3,6 +3,8 @@ import { auth, db } from "@/lib/firebase";
 import { collection, query, where, getDocs } from "firebase/firestore";
 import { formatCurrency, formatDate } from "@/lib/utils";
 import { FileText, Download } from "lucide-react";
+import jsPDF from "jspdf";
+import "jspdf-autotable";
 
 export default function DashboardBilling() {
   const [invoices, setInvoices] = useState<any[]>([]);
@@ -24,6 +26,43 @@ export default function DashboardBilling() {
     };
     fetchInvoices();
   }, []);
+
+  const handleDownloadPDF = (invoice: any) => {
+    const doc = new jsPDF();
+    
+    // Header
+    doc.setFontSize(20);
+    doc.text("TAX INVOICE", 14, 22);
+    
+    doc.setFontSize(10);
+    doc.text("TrustHash Solutions", 14, 30);
+    doc.text("Billed To:", 14, 40);
+    doc.text(auth.currentUser?.email || "Client", 14, 45);
+    if (invoice.company) doc.text(invoice.company, 14, 50);
+    if (invoice.gstin) doc.text(`GSTIN: ${invoice.gstin}`, 14, 55);
+
+    doc.text(`Invoice Number: ${invoice.invoice_number}`, 130, 30);
+    doc.text(`Date: ${invoice.issued_at ? formatDate(invoice.issued_at.toDate()) : 'N/A'}`, 130, 35);
+    doc.text(`Order ID: ${invoice.order_id}`, 130, 40);
+
+    // Table
+    (doc as any).autoTable({
+      startY: 70,
+      head: [['Description', 'Base Amount', 'GST (18%)', 'Total']],
+      body: [
+        [
+          `Subscription / Service`,
+          formatCurrency(invoice.base_amount || 0),
+          formatCurrency(invoice.gst_amount || 0),
+          formatCurrency(invoice.total_amount || 0)
+        ]
+      ],
+      theme: 'grid',
+      headStyles: { fillColor: [242, 125, 38] }
+    });
+
+    doc.save(`${invoice.invoice_number}.pdf`);
+  };
 
   if (loading) return <div className="p-8 text-[#888] animate-pulse">Loading invoices...</div>;
   if (error) return <div className="p-8 text-red-500 bg-red-500/10 rounded-2xl">{error}</div>;
@@ -66,7 +105,7 @@ export default function DashboardBilling() {
                         </span>
                       </td>
                       <td className="px-4 py-4 text-right whitespace-nowrap">
-                        <button onClick={() => alert("Downloading invoice PDF (coming soon)...")} className="text-[#F27D26] hover:text-[#e06c1c] transition-colors flex items-center justify-end w-full gap-2">
+                        <button onClick={() => handleDownloadPDF(invoice)} className="text-[#F27D26] hover:text-[#e06c1c] transition-colors flex items-center justify-end w-full gap-2">
                            <Download className="w-3 h-3" />
                            <span className="text-xs font-bold uppercase tracking-widest">Download</span>
                         </button>

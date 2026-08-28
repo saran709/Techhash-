@@ -8,6 +8,7 @@ export default function Contact() {
   const [searchParams] = useSearchParams();
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [error, setError] = useState("");
   const [productInterest, setProductInterest] = useState("General Inquiry");
 
   useEffect(() => {
@@ -34,6 +35,7 @@ export default function Contact() {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setLoading(true);
+    setError("");
     
     const formData = new FormData(e.currentTarget);
     const data = {
@@ -51,9 +53,9 @@ export default function Contact() {
     try {
       await addDoc(collection(db, "leads"), data);
       setSuccess(true);
-    } catch (error) {
+    } catch (error: any) {
       console.error("Error submitting contact form", error);
-      alert("Failed to send message. Please try again.");
+      setError(error.message || "Failed to send message. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -104,6 +106,7 @@ export default function Contact() {
             </div>
             
             <div className="p-8 md:col-span-3">
+              {error && <div className="mb-6 p-4 text-red-500 bg-red-500/10 rounded-2xl text-sm font-medium border border-red-500/20">{error}</div>}
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <div className="space-y-2">

@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { doc, getDoc } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 import { formatDate } from "@/lib/utils";
+import { Helmet } from "react-helmet-async";
 
 export default function BlogPost() {
   const { postId } = useParams();
@@ -31,6 +32,10 @@ export default function BlogPost() {
 
   return (
     <div className="py-24 bg-[#0A0B0E] min-h-[calc(100vh-80px)]">
+      <Helmet>
+        <title>{post.title} - TrustHash Blog</title>
+        <meta name="description" content={post.content.substring(0, 150) + "..."} />
+      </Helmet>
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <Link to="/blog" className="text-xs uppercase font-semibold text-[#F27D26] hover:underline mb-8 inline-block">
           &larr; Back to Blog
