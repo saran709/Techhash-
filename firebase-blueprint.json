@@ -1,0 +1,150 @@
+{
+  "collections": {
+    "users": {
+      "description": "User profiles and role assignments",
+      "schema": {
+        "email": "string",
+        "name": "string",
+        "role": "string",
+        "company": "string?",
+        "gstin": "string?",
+        "phone": "string?",
+        "marketing_opt_in": "boolean",
+        "created_at": "timestamp"
+      },
+      "indexes": []
+    },
+    "products": {
+      "description": "Product catalog and pricing",
+      "schema": {
+        "name": "string",
+        "tier": "string",
+        "price": "number",
+        "currency": "string",
+        "billing_type": "string",
+        "description": "string",
+        "features": "array",
+        "is_active": "boolean",
+        "sort_order": "number"
+      },
+      "indexes": []
+    },
+    "orders": {
+      "description": "Client orders and subscriptions",
+      "schema": {
+        "user_id": "string",
+        "product_id": "string",
+        "status": "string",
+        "start_date": "timestamp",
+        "renewal_date": "timestamp?",
+        "cancelled_at": "timestamp?",
+        "amount": "number",
+        "addons": "array"
+      },
+      "indexes": [
+        {
+          "fields": ["user_id"]
+        }
+      ]
+    },
+    "invoices": {
+      "description": "GST compliant invoices",
+      "schema": {
+        "user_id": "string",
+        "order_id": "string",
+        "invoice_number": "string",
+        "base_amount": "number",
+        "gst_amount": "number",
+        "total_amount": "number",
+        "gstin": "string?",
+        "pdf_url": "string?",
+        "issued_at": "timestamp"
+      },
+      "indexes": [
+        {
+          "fields": ["user_id"]
+        }
+      ]
+    },
+    "leads": {
+      "description": "Sales leads from contact and quote forms",
+      "schema": {
+        "name": "string",
+        "email": "string",
+        "phone": "string",
+        "company": "string?",
+        "product_interest": "string",
+        "message": "string?",
+        "status": "string",
+        "source": "string",
+        "assigned_to": "string?",
+        "created_at": "timestamp"
+      },
+      "indexes": []
+    },
+    "blog_posts": {
+      "description": "Blog and resource articles",
+      "schema": {
+        "title": "string",
+        "slug": "string",
+        "body": "string",
+        "author_id": "string",
+        "category": "string",
+        "tags": "array",
+        "status": "string",
+        "published_at": "timestamp?"
+      },
+      "indexes": [
+        {
+          "fields": ["slug"]
+        }
+      ]
+    },
+    "project_statuses": {
+      "description": "Deployment and project tracking",
+      "schema": {
+        "order_id": "string",
+        "user_id": "string",
+        "stage": "string",
+        "notes": "string",
+        "updated_by": "string",
+        "updated_at": "timestamp"
+      },
+      "indexes": [
+        {
+          "fields": ["order_id"]
+        },
+        {
+          "fields": ["user_id"]
+        }
+      ]
+    },
+    "support_tickets": {
+      "description": "Client support requests",
+      "schema": {
+        "user_id": "string",
+        "order_id": "string?",
+        "subject": "string",
+        "message": "string",
+        "status": "string",
+        "created_at": "timestamp"
+      },
+      "indexes": [
+        {
+          "fields": ["user_id"]
+        }
+      ]
+    },
+    "audit_logs": {
+      "description": "System audit logs",
+      "schema": {
+        "actor_id": "string",
+        "action": "string",
+        "entity_type": "string",
+        "entity_id": "string",
+        "created_at": "timestamp"
+      },
+      "indexes": []
+    }
+  }
+}

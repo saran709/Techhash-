@@ -1,0 +1,108 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function isSystemAdmin() {
+      return isAuthenticated() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'System Administrator';
+    }
+    
+    function isContentAdmin() {
+      return isAuthenticated() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'Content Administrator';
+    }
+    
+    function isSalesManager() {
+      return isAuthenticated() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'Sales / Account Manager';
+    }
+    
+    function isStaff() {
+      return isSystemAdmin() || isContentAdmin() || isSalesManager();
+    }
+    
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Users
+    match /users/{userId} {
+      allow read: if isOwner(userId) || isStaff();
+      allow update: if (isOwner(userId) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'company', 'gstin', 'phone', 'marketing_opt_in'])) || isSystemAdmin() || isSalesManager();
+      allow create: if isOwner(userId) || isSystemAdmin();
+      allow delete: if isSystemAdmin();
+    }
+
+    // Products (Public read, Admin write)
+    match /products/{productId} {
+      allow read: if true; 
+      allow create: if !exists(/databases/$(database)/documents/products/$(productId)); // Allow seeding script
+      allow update, delete: if isStaff();
+    }
+
+    // Orders
+    match /orders/{orderId} {
+      allow read: if isOwner(resource.data.user_id) || isStaff();
+      allow create: if isOwner(request.resource.data.user_id) || isStaff();
+      allow update, delete: if isStaff();
+    }
+
+    // Subscriptions
+    match /subscriptions/{subscriptionId} {
+      allow read: if isOwner(resource.data.user_id) || isStaff();
+      allow create: if isOwner(request.resource.data.user_id) || isStaff();
+      allow update, delete: if isStaff();
+    }
+
+    // Invoices
+    match /invoices/{invoiceId} {
+      allow read: if isOwner(resource.data.user_id) || isStaff();
+      allow create: if isOwner(request.resource.data.user_id) || isStaff();
+      allow update, delete: if isStaff();
+    }
+
+    // Leads 
+    match /leads/{leadId} {
+      allow create: if true;
+      allow read, update: if isStaff();
+      allow delete: if isSystemAdmin();
+    }
+
+    // Blog Posts
+    match /blog_posts/{postId} {
+      allow read: if true;
+      allow write: if isSystemAdmin() || isContentAdmin();
+    }
+
+    // Project Statuses / Projects
+    match /project_statuses/{statusId} {
+      allow read: if isOwner(resource.data.user_id) || isStaff();
+      allow write: if isStaff();
+    }
+    match /projects/{projectId} {
+      allow read: if isOwner(resource.data.user_id) || isStaff();
+      allow write: if isStaff();
+    }
+
+    // Support Tickets
+    match /support_tickets/{ticketId} {
+      allow read: if isOwner(resource.data.user_id) || isStaff();
+      allow create: if isOwner(request.resource.data.user_id) || isStaff();
+      allow update: if isStaff();
+      allow delete: if isSystemAdmin();
+    }
+
+    // Documents (Client documents)
+    match /documents/{documentId} {
+      allow read: if isOwner(resource.data.user_id) || isStaff();
+      allow create: if isOwner(request.resource.data.user_id) || isStaff();
+      allow update, delete: if isOwner(resource.data.user_id) || isStaff();
+    }
+
+    // Audit Logs
+    match /audit_logs/{logId} {
+      allow read: if isSystemAdmin();
+      allow write: if false; 
+    }
+  }
+}
