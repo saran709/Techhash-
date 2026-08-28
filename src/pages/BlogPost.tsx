@@ -31,7 +31,7 @@ export default function BlogPost() {
   if (!post) return <div className="min-h-screen bg-[#0A0B0E] flex items-center justify-center text-[#888]">Post not found.</div>;
 
   return (
-    <div className="py-24 bg-[#0A0B0E] min-h-[calc(100vh-80px)]">
+    <div className="pt-12 pb-12 bg-[#0A0B0E] min-h-[calc(100vh-80px)]">
       <Helmet>
         <title>{post.title} - TrustHash Blog</title>
         <meta name="description" content={post.content.substring(0, 150) + "..."} />
@@ -41,7 +41,7 @@ export default function BlogPost() {
           &larr; Back to Blog
         </Link>
         
-        <header className="mb-12 border-b border-[#22252D] pb-8">
+        <header className="mb-8 border-b border-[#22252D] pb-8">
           <div className="flex items-center gap-4 text-[10px] uppercase font-bold tracking-widest mb-4">
             <span className="text-[#3B82F6]">{post.category || 'General'}</span>
             <span className="text-[#555]">•</span>

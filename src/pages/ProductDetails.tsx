@@ -135,22 +135,22 @@ export default function ProductDetails() {
   }
 
   return (
-    <div className="bg-[#0A0B0E] min-h-screen pt-20">
+    <div className="bg-[#0A0B0E] min-h-screen pt-8">
       <Helmet>
         <title>{product.name} | TrustHash Solutions</title>
         <meta name="description" content={product.description} />
       </Helmet>
 
       {/* Hero Section */}
-      <div className="relative overflow-hidden py-24 sm:py-32 border-b border-[#22252D]">
+      <div className="relative overflow-hidden pt-12 pb-12 sm:pt-16 sm:pb-16 border-b border-[#22252D]">
         <div className="absolute top-0 right-0 -mr-32 -mt-32 w-[500px] h-[500px] opacity-10 blur-[120px] rounded-full pointer-events-none bg-gradient-to-br from-[#3B82F6] to-[#8B5CF6]" />
         
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
-          <Link to="/products" className="inline-flex items-center text-sm font-medium text-[#888] hover:text-white transition-colors mb-12">
+          <Link to="/products" className="inline-flex items-center text-sm font-medium text-[#888] hover:text-white transition-colors mb-8">
             <ArrowLeft className="w-4 h-4 mr-2" /> Back to Products
           </Link>
           
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
             <div>
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#12141A] border border-[#22252D] text-sm font-semibold text-[#3B82F6] tracking-wide mb-6">
                 <product.icon className="w-4 h-4" /> {product.name.split(' ')[0]} Solution
@@ -198,7 +198,7 @@ export default function ProductDetails() {
       </div>
 
       {/* Benefits Section */}
-      <div className="py-24 sm:py-32 bg-[#0A0B0E]">
+      <div className="pt-12 pb-12 sm:pt-16 sm:pb-16 bg-[#0A0B0E]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-20">
             <h2 className="font-serif text-3xl tracking-tight text-white sm:text-4xl mb-4">Why choose this solution?</h2>
@@ -217,7 +217,7 @@ export default function ProductDetails() {
       </div>
       
       {/* CTA Section */}
-      <section className="bg-gradient-to-b from-[#12141A] to-[#0A0B0E] border-t border-[#22252D] py-24">
+      <section className="bg-gradient-to-b from-[#12141A] to-[#0A0B0E] border-t border-[#22252D] py-12">
         <div className="mx-auto max-w-4xl text-center px-4 sm:px-6">
           <h2 className="font-serif text-3xl sm:text-5xl text-white mb-6 tracking-tight">Ready to leverage {product.name}?</h2>
           <p className="text-base sm:text-lg text-[#888] mb-10 max-w-2xl mx-auto">

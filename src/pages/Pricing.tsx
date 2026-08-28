@@ -74,7 +74,7 @@ export default function Pricing() {
   ];
 
   return (
-    <div className="py-24 sm:py-32 bg-[#0A0B0E] min-h-screen">
+    <div className="pt-12 pb-12 sm:pt-16 sm:pb-16 bg-[#0A0B0E] min-h-screen">
       <Helmet>
         <title>Pricing | TrustHash Solutions</title>
       </Helmet>
@@ -129,7 +129,7 @@ export default function Pricing() {
 
         {/* Specialized Services */}
         <div className="mt-32 max-w-5xl mx-auto">
-          <div className="text-center mb-12">
+          <div className="text-center mb-8">
             <h2 className="font-serif text-3xl tracking-tight text-white mb-4">Specialized Services</h2>
             <p className="text-[#888]">Bespoke engineering and consulting for complex requirements.</p>
           </div>

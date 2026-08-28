@@ -26,7 +26,7 @@ export default function Services() {
   ];
 
   return (
-    <div className="py-24 sm:py-32 bg-[#0A0B0E] min-h-screen">
+    <div className="pt-12 pb-12 sm:pt-16 sm:pb-16 bg-[#0A0B0E] min-h-screen">
       <Helmet>
         <title>Services | TrustHash Solutions</title>
         <meta name="description" content="Explore our bespoke Web3 services including Blockchain Consulting, Custom DApp Development, and DAO Governance." />

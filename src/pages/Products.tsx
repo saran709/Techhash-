@@ -112,7 +112,7 @@ export default function Products() {
   ];
 
   return (
-    <div className="py-24 sm:py-32 bg-[#0A0B0E] min-h-screen">
+    <div className="pt-12 pb-12 sm:pt-16 sm:pb-16 bg-[#0A0B0E] min-h-screen">
       <Helmet>
         <title>Our Products | TrustHash Solutions</title>
       </Helmet>

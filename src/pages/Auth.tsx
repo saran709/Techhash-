@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, signInWithRedirect, getRedirectResult, GoogleAuthProvider } from "firebase/auth";
+import { signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, signInWithPopup, GoogleAuthProvider } from "firebase/auth";
 import { auth, db } from "@/lib/firebase";
 import { Button } from "@/components/ui/button";
 import { useNavigate, useLocation } from "react-router";
@@ -17,29 +17,6 @@ export default function Auth() {
   
   const navigate = useNavigate();
   const location = useLocation();
-
-  useEffect(() => {
-    const checkRedirectResult = async () => {
-      setLoading(true);
-      try {
-        const cred = await getRedirectResult(auth);
-        if (cred) {
-          await setDoc(doc(db, "users", cred.user.uid), {
-            name: cred.user.displayName || "User",
-            email: cred.user.email,
-            role: "Client",
-            marketing_opt_in: true,
-          }, { merge: true });
-          navigate("/dashboard");
-        }
-      } catch (err: any) {
-        setError(err.message || "An error occurred during Google Sign In");
-      } finally {
-        setLoading(false);
-      }
-    };
-    checkRedirectResult();
-  }, [navigate]);
 
   const handleAuth = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -76,7 +53,16 @@ export default function Auth() {
     try {
       setLoading(true);
       const provider = new GoogleAuthProvider();
-      await signInWithRedirect(auth, provider);
+      const cred = await signInWithPopup(auth, provider);
+      if (cred) {
+        await setDoc(doc(db, "users", cred.user.uid), {
+          name: cred.user.displayName || "User",
+          email: cred.user.email,
+          role: "Client",
+          marketing_opt_in: true,
+        }, { merge: true });
+        navigate("/dashboard");
+      }
     } catch (err: any) {
       setError(err.message || "An error occurred during Google Sign In");
       setLoading(false);

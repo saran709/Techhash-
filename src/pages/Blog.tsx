@@ -25,13 +25,13 @@ export default function Blog() {
   }, []);
 
   return (
-    <div className="py-24 bg-[#0A0B0E] min-h-[calc(100vh-80px)]">
+    <div className="pt-12 pb-12 bg-[#0A0B0E] min-h-[calc(100vh-80px)]">
       <Helmet>
         <title>Insights & News - TrustHash Solutions</title>
         <meta name="description" content="Read our latest insights, case studies, and engineering updates on Blockchain, AI, and enterprise software." />
       </Helmet>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-8">
           <h1 className="font-serif text-4xl tracking-tight text-white sm:text-5xl">Insights & Updates</h1>
           <p className="mt-4 text-sm sm:text-lg text-[#888]">News, engineering deep-dives, and updates from TrustHash.</p>
         </div>

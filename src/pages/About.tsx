@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { ArrowRight, Target, Eye, ShieldCheck, Zap } from "lucide-react";
+import { Target, Eye, ShieldCheck, Zap, Globe, Cpu, Lock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Helmet } from "react-helmet-async";
 
@@ -12,7 +12,7 @@ export default function About() {
       </Helmet>
 
       {/* Hero Section */}
-      <section className="relative overflow-hidden pt-24 pb-20 sm:pt-32 sm:pb-24 border-b border-[#22252D]">
+      <section className="relative overflow-hidden pt-12 pb-20 sm:pt-16 sm:pb-12 border-b border-[#22252D]">
         <div className="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 bg-[#3B82F6] opacity-10 blur-[120px] rounded-full pointer-events-none" />
         
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
@@ -26,11 +26,11 @@ export default function About() {
       </section>
 
       {/* Founder Section */}
-      <section className="py-24 bg-[#12141A] relative overflow-hidden">
+      <section className="py-12 bg-[#12141A] relative overflow-hidden border-b border-[#22252D]">
         <div className="absolute top-1/2 left-0 -ml-20 w-80 h-80 bg-[#8B5CF6] opacity-10 blur-[100px] rounded-full pointer-events-none transform -translate-y-1/2" />
         
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
             <div className="relative">
               <div className="absolute inset-0 bg-gradient-to-tr from-[#3B82F6]/20 to-[#8B5CF6]/20 rounded-3xl blur-xl" />
               <div className="relative bg-[#0A0B0E] border border-[#22252D] rounded-3xl p-10 shadow-2xl overflow-hidden group">
@@ -77,8 +77,34 @@ export default function About() {
         </div>
       </section>
 
+      {/* Engineering Principles */}
+      <section className="py-12 bg-[#0A0B0E] border-b border-[#22252D]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-3xl text-center mb-8">
+            <h2 className="font-serif text-3xl tracking-tight text-white sm:text-4xl">Our Engineering Philosophy</h2>
+            <p className="mt-4 text-[#888]">The foundational principles that guide every line of code we write.</p>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {[
+              { icon: Lock, title: "Zero-Trust Security", desc: "Security isn't a feature; it's a prerequisite. We utilize formal verification, rigorous fuzz testing, and external auditing to ensure mathematical certainty in our smart contracts." },
+              { icon: Cpu, title: "Scalable Architecture", desc: "We design for the future. Our architectures leverage Layer-2 scaling solutions and modular design patterns to ensure your DApp can handle explosive growth without gas spikes." },
+              { icon: Globe, title: "Decentralized by Design", desc: "We minimize single points of failure. From IPFS storage to decentralized governance modules, we stay true to the ethos of Web3." }
+            ].map((principle, i) => (
+              <div key={i} className="bg-[#12141A] p-8 rounded-3xl border border-[#22252D] hover:border-[#3B82F6]/30 transition-all">
+                <div className="w-14 h-14 bg-[#0A0B0E] border border-[#22252D] rounded-2xl flex items-center justify-center text-[#3B82F6] mb-6">
+                  <principle.icon className="w-6 h-6" />
+                </div>
+                <h3 className="text-xl font-bold text-white mb-4">{principle.title}</h3>
+                <p className="text-[#888] leading-relaxed">{principle.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Stats / Value Prop */}
-      <section className="py-24 bg-[#0A0B0E] border-t border-[#22252D]">
+      <section className="py-12 bg-[#12141A] border-b border-[#22252D]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-8">
             {[
@@ -87,7 +113,7 @@ export default function About() {
               { icon: Globe, stat: "Multi", label: "Chain Support" },
               { icon: Eye, stat: "24/7", label: "Dedicated Support" }
             ].map((item, i) => (
-              <div key={i} className="bg-[#12141A] border border-[#22252D] rounded-3xl p-8 flex flex-col justify-center items-center text-center hover:border-[#3B82F6]/50 transition-colors">
+              <div key={i} className="bg-[#0A0B0E] border border-[#22252D] rounded-3xl p-8 flex flex-col justify-center items-center text-center hover:border-[#3B82F6]/50 transition-colors">
                 <item.icon className="w-8 h-8 text-[#3B82F6] mb-4" />
                 <span className="font-serif text-4xl text-white mb-2">{item.stat}</span>
                 <span className="text-sm font-semibold text-[#888]">{item.label}</span>
@@ -98,7 +124,7 @@ export default function About() {
       </section>
 
       {/* CTA */}
-      <section className="bg-gradient-to-b from-[#12141A] to-[#0A0B0E] border-t border-[#22252D] py-24 sm:py-32">
+      <section className="bg-gradient-to-b from-[#12141A] to-[#0A0B0E] py-12 sm:py-16">
         <div className="mx-auto max-w-4xl text-center px-4 sm:px-6">
           <h2 className="font-serif text-3xl sm:text-5xl text-white mb-6 tracking-tight">Join the decentralized revolution</h2>
           <p className="text-base sm:text-lg text-[#888] mb-10 max-w-2xl mx-auto">
