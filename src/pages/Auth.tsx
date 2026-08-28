@@ -65,7 +65,13 @@ export default function Auth() {
 
       navigate("/dashboard");
     } catch (err: any) {
-      setError(err.message || "An error occurred during Google Sign In");
+      if (err.code === 'auth/popup-blocked') {
+        setError("Popup blocked by your browser. Please allow popups or open the app in a new tab to sign in with Google.");
+      } else if (err.code === 'auth/popup-closed-by-user') {
+        setError("Sign in was cancelled.");
+      } else {
+        setError(err.message || "An error occurred during Google Sign In");
+      }
     } finally {
       setLoading(false);
     }
