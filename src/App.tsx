@@ -68,9 +68,7 @@ export default function App() {
       <header className="sticky top-0 z-50 h-20 border-b border-[#22252D] flex items-center justify-between px-4 sm:px-10 bg-[#0A0B0E]/80 backdrop-blur-md">
         <div className="w-full mx-auto max-w-7xl flex items-center justify-between">
           <Link to="/" className="flex items-center gap-4 group">
-            <div className="w-10 h-10 bg-[#3B82F6] flex items-center justify-center rounded-xl shadow-[0_0_15px_-3px_rgba(59,130,246,0.4)] group-hover:shadow-[0_0_20px_-3px_rgba(59,130,246,0.6)] transition-all">
-              <span className="text-black font-black text-xl font-serif">TH</span>
-            </div>
+            <img src="/logo.png" alt="TrustHash Solutions" className="w-14 h-auto object-contain group-hover:scale-105 transition-transform" />
             <div className="flex flex-col">
               <span className="font-serif text-2xl tracking-tight text-white leading-none">TrustHash <span className="text-[#3B82F6]">Solutions</span></span>
               <span className="text-xs uppercase tracking-widest text-[#888] font-semibold hidden sm:block mt-1">Learn • Build • Transform</span>
