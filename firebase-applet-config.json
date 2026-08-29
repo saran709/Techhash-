@@ -1,12 +1,12 @@
 {
-  "projectId": "gen-lang-client-0077172740",
-  "appId": "1:581820378776:web:959d47acd51c1e8dba2aed",
-  "apiKey": "AIzaSyBKeDTGNow-q9TN5Os7hMDwin_hsVaMJ8c",
-  "authDomain": "gen-lang-client-0077172740.firebaseapp.com",
-  "firestoreDatabaseId": "ai-studio-390ef881-2a59-4a47-a368-e1960f7e2343",
-  "storageBucket": "gen-lang-client-0077172740.firebasestorage.app",
-  "messagingSenderId": "581820378776",
-  "measurementId": "",
-  "oAuthClientId": "581820378776-fm79u0d9uf5rdvfafc9k7a1lrd16mneg.apps.googleusercontent.com",
-  "recaptchaSiteKey": ""
+  "apiKey": "AIzaSyCFmiffYAzIV6vIFAbHuFPqZHq3tnNlM6E",
+  "authDomain": "trusthashsolution-a33c3.firebaseapp.com",
+  "projectId": "trusthashsolution-a33c3",
+  "storageBucket": "trusthashsolution-a33c3.firebasestorage.app",
+  "messagingSenderId": "422142441307",
+  "appId": "1:422142441307:web:48aff651d2fd2ff0424c7e",
+  "measurementId": "G-7NW44G8CP1",
+  "firestoreDatabaseId": "(default)",
+  "oAuthClientId": "422142441307-dbjpu83r930g7sq2cbg6pt0bfepp8c8k.apps.googleusercontent.com",
+  "recaptchaSiteKey": "6LdMwZ4tAAAAAJnVGIDz4oIMvnU4Mam5efZMGHh"
 }

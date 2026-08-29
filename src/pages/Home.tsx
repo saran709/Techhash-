@@ -207,8 +207,8 @@ export default function Home() {
               <div className="absolute inset-0 bg-gradient-to-tr from-[#3B82F6]/20 to-transparent rounded-3xl blur-xl" />
               <div className="relative bg-[#0A0B0E] border border-[#22252D] rounded-3xl p-8 shadow-2xl backdrop-blur-sm">
                 <div className="flex items-center gap-4 border-b border-[#22252D] pb-6 mb-6">
-                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#3B82F6] to-[#8B5CF6] flex items-center justify-center shadow-[0_0_20px_-5px_rgba(59,130,246,0.5)]">
-                    <span className="text-white font-serif text-2xl font-black">TH</span>
+                  <div className="h-12 w-28 rounded-xl overflow-hidden shadow-[0_0_20px_-5px_rgba(59,130,246,0.5)] bg-white/5 flex items-center justify-center p-2">
+                    <img src="/logo.png" alt="TrustHash Logo" className="max-h-full max-w-full object-contain" />
                   </div>
                   <div>
                     <h4 className="text-white font-bold text-lg">Akil Aswinth R</h4>

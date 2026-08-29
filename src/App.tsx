@@ -42,8 +42,8 @@ export default function App() {
     return (
       <div className="flex h-screen w-full items-center justify-center bg-[#0A0B0E]">
         <div className="flex flex-col items-center gap-4">
-          <div className="w-12 h-12 rounded-xl bg-[#12141A] border border-[#22252D] flex items-center justify-center animate-pulse">
-            <span className="text-white font-bold font-serif">TH</span>
+          <div className="h-12 w-28 rounded-xl overflow-hidden border border-[#22252D] flex items-center justify-center p-2 bg-[#12141A] animate-pulse">
+            <img src="/logo.png" alt="TrustHash Logo" className="max-h-full max-w-full object-contain" />
           </div>
           <div className="h-1 w-24 bg-[#12141A] rounded-full overflow-hidden">
              <div className="h-full bg-[#3B82F6] w-1/2 animate-[spin_2s_linear_infinite]" style={{ transformOrigin: 'left' }}></div>
@@ -68,7 +68,9 @@ export default function App() {
       <header className="sticky top-0 z-50 h-20 border-b border-[#22252D] flex items-center justify-between px-4 sm:px-10 bg-[#0A0B0E]/80 backdrop-blur-md">
         <div className="w-full mx-auto max-w-7xl flex items-center justify-between">
           <Link to="/" className="flex items-center gap-4 group">
-            <img src="/logo.png" alt="TrustHash Solutions" className="w-14 h-auto object-contain group-hover:scale-105 transition-transform" />
+            <div className="h-10 w-22 rounded-xl overflow-hidden shadow-[0_0_15px_-3px_rgba(59,130,246,0.4)] group-hover:shadow-[0_0_20px_-3px_rgba(59,130,246,0.6)] transition-all flex items-center justify-center p-1.5 bg-white/5">
+              <img src="/logo.png" alt="TrustHash Logo" className="max-h-full max-w-full object-contain" />
+            </div>
             <div className="flex flex-col">
               <span className="font-serif text-2xl tracking-tight text-white leading-none">TrustHash <span className="text-[#3B82F6]">Solutions</span></span>
               <span className="text-xs uppercase tracking-widest text-[#888] font-semibold hidden sm:block mt-1">Learn • Build • Transform</span>

@@ -35,8 +35,8 @@ export default function About() {
               <div className="absolute inset-0 bg-gradient-to-tr from-[#3B82F6]/20 to-[#8B5CF6]/20 rounded-3xl blur-xl" />
               <div className="relative bg-[#0A0B0E] border border-[#22252D] rounded-3xl p-10 shadow-2xl overflow-hidden group">
                 <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#3B82F6] to-[#8B5CF6]" />
-                <div className="w-20 h-20 mb-8 rounded-2xl bg-gradient-to-br from-[#3B82F6] to-[#8B5CF6] flex items-center justify-center shadow-[0_0_30px_-5px_rgba(59,130,246,0.6)]">
-                  <span className="text-white font-serif text-3xl font-black">TH</span>
+                <div className="h-16 w-36 mb-8 rounded-2xl overflow-hidden shadow-[0_0_30px_-5px_rgba(59,130,246,0.6)] bg-white/5 flex items-center justify-center p-3">
+                  <img src="/logo.png" alt="TrustHash Logo" className="max-h-full max-w-full object-contain" />
                 </div>
                 <h3 className="text-3xl font-serif text-white mb-2">Akil Aswinth R</h3>
                 <p className="text-[#3B82F6] font-medium tracking-wide uppercase text-sm mb-6">Founder & Visionary</p>

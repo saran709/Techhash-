@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, FormEvent } from "react";
 import { collection, addDoc, serverTimestamp } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 import { Button } from "@/components/ui/button";
@@ -12,26 +12,62 @@ export default function Contact() {
   
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setLoading(true);
     setError("");
 
     const formData = new FormData(e.currentTarget);
     const data = {
-      name: formData.get("name"),
-      email: formData.get("email"),
-      phone: formData.get("phone"),
-      company: formData.get("company"),
-      product_interest: formData.get("product_interest"),
-      message: formData.get("message"),
+      name: formData.get("name") as string,
+      email: formData.get("email") as string,
+      phone: (formData.get("phone") as string) || "",
+      company: (formData.get("company") as string) || "",
+      product_interest: (formData.get("product_interest") as string) || "General Inquiry",
+      message: formData.get("message") as string,
       status: "New",
       source: "Contact Form",
       created_at: serverTimestamp(),
     };
 
     try {
+      // 1. Store lead in Firebase Firestore
       await addDoc(collection(db, "leads"), data);
+
+      // 2. Optional: Write to 'mail' collection (Firebase Trigger Email extension standard)
+      try {
+        await addDoc(collection(db, "mail"), {
+          to: "trusthashsolution@gmail.com",
+          replyTo: data.email,
+          message: {
+            subject: `New Lead: ${data.name} - ${data.product_interest || 'Inquiry'}`,
+            text: `New contact form submission:\nName: ${data.name}\nEmail: ${data.email}\nPhone: ${data.phone || 'N/A'}\nCompany: ${data.company || 'N/A'}\nProduct: ${data.product_interest || 'General Inquiry'}\n\nMessage:\n${data.message}`,
+          }
+        });
+      } catch (mailExtensionErr) {
+        // Mail collection write is non-blocking if extension is not configured
+      }
+
+      // 3. Trigger backend email dispatch via /api/contact endpoint
+      try {
+        await fetch("/api/contact", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            name: data.name,
+            email: data.email,
+            phone: data.phone,
+            company: data.company,
+            product_interest: data.product_interest,
+            message: data.message,
+          }),
+        });
+      } catch (apiErr) {
+        console.warn("Server email notification attempt:", apiErr);
+      }
+
       setSuccess(true);
     } catch (error: any) {
       console.error("Error submitting contact form", error);

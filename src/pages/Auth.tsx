@@ -18,6 +18,30 @@ export default function Auth() {
   const navigate = useNavigate();
   const location = useLocation();
 
+  const formatAuthError = (err: any): string => {
+    if (!err) return "An unexpected error occurred.";
+    const code = err.code || "";
+    if (code.includes("configuration-not-found") || err.message?.includes("configuration-not-found")) {
+      return "Firebase Authentication is not enabled for project 'trusthashsolution-a33c3'. Please enable 'Email/Password' and 'Google' in Firebase Console under Authentication > Sign-in method.";
+    }
+    if (code === "auth/user-not-found" || code === "auth/wrong-password" || code === "auth/invalid-credential") {
+      return "Invalid email or password.";
+    }
+    if (code === "auth/email-already-in-use") {
+      return "An account with this email address already exists.";
+    }
+    if (code === "auth/weak-password") {
+      return "Password must be at least 6 characters long.";
+    }
+    if (code === "auth/popup-closed-by-user") {
+      return "Sign-in popup was closed before completing.";
+    }
+    if (code === "auth/unauthorized-domain") {
+      return "This domain (localhost) is not in Authorized Domains. Add 'localhost' in Firebase Console > Authentication > Settings.";
+    }
+    return err.message || "An authentication error occurred.";
+  };
+
   const handleAuth = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
@@ -43,7 +67,7 @@ export default function Auth() {
         navigate("/dashboard");
       }
     } catch (err: any) {
-      setError(err.message || "An error occurred");
+      setError(formatAuthError(err));
     } finally {
       setLoading(false);
     }
@@ -52,6 +76,7 @@ export default function Auth() {
   const handleGoogleSignIn = async () => {
     try {
       setLoading(true);
+      setError("");
       const provider = new GoogleAuthProvider();
       const cred = await signInWithPopup(auth, provider);
       if (cred) {
@@ -64,7 +89,7 @@ export default function Auth() {
         navigate("/dashboard");
       }
     } catch (err: any) {
-      setError(err.message || "An error occurred during Google Sign In");
+      setError(formatAuthError(err));
       setLoading(false);
     }
   };
