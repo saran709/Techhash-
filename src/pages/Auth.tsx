@@ -6,6 +6,7 @@ import {
   signInWithPopup, 
   signInWithRedirect,
   getRedirectResult,
+  onAuthStateChanged,
   GoogleAuthProvider 
 } from "firebase/auth";
 import { auth, db } from "@/lib/firebase";
@@ -27,7 +28,16 @@ export default function Auth() {
   const location = useLocation();
 
   useEffect(() => {
-    // Handle redirect result if signInWithRedirect was triggered
+    // 1. If already signed in or when state changes to signed in, automatically open dashboard
+    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+      if (currentUser) {
+        const searchParams = new URLSearchParams(location.search);
+        const redirectUrl = searchParams.get("redirect") || "/dashboard";
+        navigate(redirectUrl, { replace: true });
+      }
+    });
+
+    // 2. Handle redirect result if signInWithRedirect was triggered
     const checkRedirect = async () => {
       try {
         const res = await getRedirectResult(auth);
@@ -42,7 +52,7 @@ export default function Auth() {
             marketing_opt_in: true,
           }, { merge: true });
           
-          navigate(redirectUrl);
+          navigate(redirectUrl, { replace: true });
         }
       } catch (err: any) {
         console.warn("Redirect sign-in error:", err);
@@ -50,6 +60,8 @@ export default function Auth() {
       }
     };
     checkRedirect();
+
+    return () => unsubscribe();
   }, [navigate, location.search]);
 
   const formatAuthError = (err: any): string => {
