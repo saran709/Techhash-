@@ -48,13 +48,16 @@ export default function Auth() {
     setError("");
     setMsg("");
     
+    const searchParams = new URLSearchParams(location.search);
+    const redirectUrl = searchParams.get("redirect") || "/dashboard";
+
     try {
       if (isReset) {
         await sendPasswordResetEmail(auth, email);
         setMsg("Password reset email sent.");
       } else if (isLogin) {
         await signInWithEmailAndPassword(auth, email, password);
-        navigate("/dashboard");
+        navigate(redirectUrl);
       } else {
         const cred = await createUserWithEmailAndPassword(auth, email, password);
         await setDoc(doc(db, "users", cred.user.uid), {
@@ -64,7 +67,7 @@ export default function Auth() {
           marketing_opt_in: true,
           created_at: serverTimestamp()
         });
-        navigate("/dashboard");
+        navigate(redirectUrl);
       }
     } catch (err: any) {
       setError(formatAuthError(err));
@@ -74,6 +77,9 @@ export default function Auth() {
   };
 
   const handleGoogleSignIn = async () => {
+    const searchParams = new URLSearchParams(location.search);
+    const redirectUrl = searchParams.get("redirect") || "/dashboard";
+
     try {
       setLoading(true);
       setError("");
@@ -86,7 +92,7 @@ export default function Auth() {
           role: "Client",
           marketing_opt_in: true,
         }, { merge: true });
-        navigate("/dashboard");
+        navigate(redirectUrl);
       }
     } catch (err: any) {
       setError(formatAuthError(err));

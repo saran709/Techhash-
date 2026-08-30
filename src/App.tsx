@@ -59,7 +59,8 @@ export default function App() {
     { name: "Products", path: "/products" },
     { name: "Pricing", path: "/pricing" },
     { name: "About", path: "/about" },
-    { name: "Blog", path: "/blog" }
+    { name: "Blog", path: "/blog" },
+    { name: "Contact", path: "/contact" }
   ];
 
   return (

@@ -1,16 +1,26 @@
-import { useState, FormEvent } from "react";
+import { useState, useEffect, FormEvent } from "react";
 import { collection, addDoc, serverTimestamp } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 import { Button } from "@/components/ui/button";
-import { ChevronDown, ChevronUp, MapPin, Mail, Phone, Clock } from "lucide-react";
+import { ChevronDown, ChevronUp, MapPin, Mail, Phone, Clock, MessageSquare, Send, CheckCircle2 } from "lucide-react";
+import { Helmet } from "react-helmet-async";
+import { useLocation } from "react-router";
 
 export default function Contact() {
   const [success, setSuccess] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [productInterest, setProductInterest] = useState("General Inquiry");
-  
   const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const location = useLocation();
+
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const interest = params.get("interest") || params.get("product") || params.get("topic");
+    if (interest) {
+      setProductInterest(interest);
+    }
+  }, [location.search]);
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -98,6 +108,10 @@ export default function Contact() {
 
   return (
     <div className="pt-12 pb-12 bg-[#0A0B0E] min-h-[calc(100vh-80px)]">
+      <Helmet>
+        <title>Contact Us | TrustHash Solutions</title>
+        <meta name="description" content="Get in touch with TrustHash Solutions for enterprise Web3 consulting, DAO governance, custom DApp development, and smart contract solutions." />
+      </Helmet>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         
         {/* Contact Header */}

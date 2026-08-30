@@ -167,7 +167,9 @@ export default function ProductDetails() {
               
               <div className="flex flex-col sm:flex-row gap-4">
                 <Button size="lg" className="h-14 px-8 bg-[#3B82F6] hover:bg-[#2563EB] text-white rounded-xl text-base" asChild>
-                  <Link to={`/contact?interest=${productId}`}>Get Started Today</Link>
+                  <Link to={product.price.toLowerCase().includes('custom') ? `/contact?interest=${productId}` : `/checkout/${productId}`}>
+                    {product.price.toLowerCase().includes('custom') ? 'Contact Sales' : 'Get Started Today'}
+                  </Link>
                 </Button>
                 <div className="flex items-center px-6 border border-[#22252D] rounded-xl bg-[#12141A]">
                   <span className="text-[#888] mr-2 text-sm">Starting at</span>
