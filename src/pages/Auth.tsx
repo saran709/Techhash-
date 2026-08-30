@@ -86,7 +86,8 @@ export default function Auth() {
       return "Sign-in popup was blocked by your browser. Redirecting you to sign in securely...";
     }
     if (code === "auth/unauthorized-domain") {
-      return "This domain (localhost) is not in Authorized Domains. Add 'localhost' in Firebase Console > Authentication > Settings.";
+      const currentHost = typeof window !== 'undefined' ? window.location.hostname : 'current domain';
+      return `This domain ('${currentHost}') is not in your Firebase Authorized Domains. Please add '${currentHost}' in Firebase Console > Authentication > Settings > Authorized domains, or sign in using Email & Password.`;
     }
     return err.message || "An authentication error occurred.";
   };
