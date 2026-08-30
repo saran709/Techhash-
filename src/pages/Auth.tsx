@@ -1,5 +1,13 @@
 import React, { useState, useEffect } from "react";
-import { signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, signInWithPopup, GoogleAuthProvider } from "firebase/auth";
+import { 
+  signInWithEmailAndPassword, 
+  createUserWithEmailAndPassword, 
+  sendPasswordResetEmail, 
+  signInWithPopup, 
+  signInWithRedirect,
+  getRedirectResult,
+  GoogleAuthProvider 
+} from "firebase/auth";
 import { auth, db } from "@/lib/firebase";
 import { Button } from "@/components/ui/button";
 import { useNavigate, useLocation } from "react-router";
@@ -18,6 +26,32 @@ export default function Auth() {
   const navigate = useNavigate();
   const location = useLocation();
 
+  useEffect(() => {
+    // Handle redirect result if signInWithRedirect was triggered
+    const checkRedirect = async () => {
+      try {
+        const res = await getRedirectResult(auth);
+        if (res && res.user) {
+          const searchParams = new URLSearchParams(location.search);
+          const redirectUrl = searchParams.get("redirect") || "/dashboard";
+          
+          await setDoc(doc(db, "users", res.user.uid), {
+            name: res.user.displayName || "User",
+            email: res.user.email,
+            role: "Client",
+            marketing_opt_in: true,
+          }, { merge: true });
+          
+          navigate(redirectUrl);
+        }
+      } catch (err: any) {
+        console.warn("Redirect sign-in error:", err);
+        setError(formatAuthError(err));
+      }
+    };
+    checkRedirect();
+  }, [navigate, location.search]);
+
   const formatAuthError = (err: any): string => {
     if (!err) return "An unexpected error occurred.";
     const code = err.code || "";
@@ -35,6 +69,9 @@ export default function Auth() {
     }
     if (code === "auth/popup-closed-by-user") {
       return "Sign-in popup was closed before completing.";
+    }
+    if (code === "auth/popup-blocked") {
+      return "Sign-in popup was blocked by your browser. Redirecting you to sign in securely...";
     }
     if (code === "auth/unauthorized-domain") {
       return "This domain (localhost) is not in Authorized Domains. Add 'localhost' in Firebase Console > Authentication > Settings.";
@@ -84,15 +121,26 @@ export default function Auth() {
       setLoading(true);
       setError("");
       const provider = new GoogleAuthProvider();
-      const cred = await signInWithPopup(auth, provider);
-      if (cred) {
-        await setDoc(doc(db, "users", cred.user.uid), {
-          name: cred.user.displayName || "User",
-          email: cred.user.email,
-          role: "Client",
-          marketing_opt_in: true,
-        }, { merge: true });
-        navigate(redirectUrl);
+      provider.setCustomParameters({ prompt: "select_account" });
+
+      try {
+        const cred = await signInWithPopup(auth, provider);
+        if (cred && cred.user) {
+          await setDoc(doc(db, "users", cred.user.uid), {
+            name: cred.user.displayName || "User",
+            email: cred.user.email,
+            role: "Client",
+            marketing_opt_in: true,
+          }, { merge: true });
+          navigate(redirectUrl);
+        }
+      } catch (popupErr: any) {
+        if (popupErr.code === "auth/popup-blocked" || popupErr.code === "auth/cancelled-popup-request") {
+          console.warn("Popup blocked by browser. Falling back to redirect sign-in...");
+          await signInWithRedirect(auth, provider);
+          return;
+        }
+        throw popupErr;
       }
     } catch (err: any) {
       setError(formatAuthError(err));
